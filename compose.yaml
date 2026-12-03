@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      REVISAO_ORIGIN: https://${REVISAO_DOMINIO:?Defina REVISAO_DOMINIO no arquivo .env}
+      REVISAO_HOST: 0.0.0.0
+      REVISAO_DB: /app/data/revisao.sqlite
+    volumes:
+      - revisao_data:/app/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      REVISAO_DOMINIO: ${REVISAO_DOMINIO:?Defina REVISAO_DOMINIO no arquivo .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  revisao_data:
+  caddy_data:
+  caddy_config:

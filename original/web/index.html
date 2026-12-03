@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Organize suas matérias, registre o que você revisou e planeje o próximo estudo.">
+<meta name="theme-color" content="#242220">
+<title>Revisão em Dia</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar" hidden>
+  <a class="brand" href="#historico"><span class="brand-icon" data-icon="layers"></span><span>Revisão<span class="brand-light"> em Dia</span></span></a>
+  <nav aria-label="Menu principal">
+    <div class="nav-caption">ÁREA DE ESTUDOS</div>
+    <a href="#historico" data-page="historico"><span data-icon="history"></span>Histórico <span class="nav-active"></span></a>
+    <a href="#materias" data-page="materias"><span data-icon="book"></span>Matérias <span class="nav-active"></span></a>
+    <a href="#agenda" data-page="agenda"><span data-icon="calendar"></span>Agenda <span class="nav-active"></span></a>
+    <a href="#erros" data-page="erros"><span data-icon="notebook"></span>Caderno de erros <span class="nav-active"></span></a>
+    <a href="#backup" data-page="backup"><span data-icon="download"></span>Backup <span class="nav-active"></span></a>
+  </nav>
+  <div class="sidebar-bottom"><div class="local-icon" data-icon="check"></div><div><strong>Conta pessoal</strong><small>Histórico na nuvem</small></div></div>
+</aside>
+<div class="shell" id="app-shell">
+  <header class="topbar" id="topbar" hidden><div class="breadcrumb"><span>Área de estudos</span><span data-icon="chevron"></span><strong id="crumb">Histórico</strong></div><div class="account-controls"><time id="top-date" class="top-date"></time><a class="btn secondary" href="/signout-with-chatgpt?return_to=%2F" target="_top">Sair</a></div></header>
+  <div id="import-banner" class="panel import-banner" hidden><p><strong>Histórico encontrado neste navegador</strong><small>Importe suas matérias, revisões e agenda para esta conta.</small></p><button type="button" class="btn primary" data-action="import-legacy">Importar dados locais</button></div>
+  <main id="view"></main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+/data/
+/dados/
+.env
+original/dist/
+node_modules/
