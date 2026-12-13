@@ -1,0 +1,40 @@
+{
+  "cards": [
+    {
+      "materia": "Cálculo I",
+      "assunto": "Limites",
+      "fonte": "exemplo-limites.md",
+      "subtopico": "Definição de limite",
+      "pergunta": "O que é o limite de uma função f(x) quando x tende a a?",
+      "resposta": "É o valor L ao qual f(x) se aproxima quando x fica arbitrariamente próximo de a, sem precisar que x seja igual a a.",
+      "trecho_origem": "O limite de uma função f(x) quando x tende a a é o valor L do qual f(x) se aproxima quando x fica arbitrariamente próximo de a, sem precisar que x seja igual a a."
+    },
+    {
+      "materia": "Cálculo I",
+      "assunto": "Limites",
+      "fonte": "exemplo-limites.md",
+      "subtopico": "Limites laterais",
+      "pergunta": "Por que o limite existe apenas se os limites laterais existirem e forem iguais?",
+      "resposta": "Porque os limites laterais consideram x se aproximando de a pela esquerda ou pela direita, e o limite só existe quando ambos coincidem.",
+      "trecho_origem": "Os limitões laterais consideram x se aproximando de a só pela esquerda ou só pela direita. O limite existe apenas se os dois limites laterais existirem e forem iguais."
+    },
+    {
+      "materia": "Cálculo I",
+      "assunto": "Limites",
+      "fonte": "exemplo-limites.md",
+      "subtopico": "Continuidade de funções",
+      "pergunta": "Qual é a condição para que uma função seja contínua em a?",
+      "resposta": "A função deve satisfazer três condições: f(a) existe, o limite de f(x) quando x tende a a existe, e esse limite deve ser igual a f(a).",
+      "trecho_origem": "Uma função é contínua em a quando f(a) existe, o limite de f(x) quando x tende a a existe e esse limite é igual a f(a)."
+    },
+    {
+      "materia": "Cálculo I",
+      "assunto": "Limites",
+      "fonte": "exemplo-limites.md",
+      "subtopico": "Funções contínuas",
+      "pergunta": "Quais funções são contínuas em todos os reais?",
+      "resposta": "As funções polinomiais são contínuas em todos os reais.",
+      "trecho_origem": "Funções polinomiais são contínuas em todos os reais."
+    }
+  ]
+}

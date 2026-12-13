@@ -1,0 +1,17 @@
+﻿REVISÃO EM DIA - COMO USAR
+
+1) ESTUDAR / REVISAR
+   Clique duas vezes em "Revisão em Dia (app)" na Área de Trabalho.
+   Tudo é salvo sozinho no seu Google Drive (pasta "Revisão em Dia", com backup diário).
+
+2) GERAR CARDS COM IA (no seu PC, grátis)
+   Arraste o PDF da aula em cima de "Gerar cards (arraste o PDF aqui)".
+   Digite a disciplina e aperte Enter. Espere terminar.
+   O app abre sozinho: vá em Cards > Importar JSON e escolha o arquivo .cards.json.
+   Confira os cards e clique em Aprovar nos bons.
+
+3) REGRAS POR DISCIPLINA (opcional)
+   Na pasta "diretrizes", crie um arquivo com o nome da disciplina (ex.: Cálculo I.md)
+   e escreva como quer os cards.
+
+Não apague no Google Drive o arquivo "Revisão em Dia - interface (não apagar).html".

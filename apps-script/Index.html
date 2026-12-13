@@ -1,0 +1,2141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Organize suas disciplinas, registre o que você revisou e planeje o próximo estudo.">
+<meta name="theme-color" content="#242220">
+<title>Revisão em Dia</title>
+<style>:root{color-scheme:light;--canvas:#e7e9ee;--paper:#d2d6df;--ink:#02070c;--muted:#212830;--line:#92959b;--accent:#1a4372;--dark:#e0e3e9;--raised:#bbbdc0;--input:#e4e7ec;--focus:#002046;--sidebar:238px;font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box} body{margin:0;background:var(--canvas);color:var(--ink)} [hidden]{display:none!important} button,input,select,textarea{font:inherit} button,a,input,select,textarea{-webkit-tap-highlight-color:transparent} a{color:inherit;text-decoration:none} button{cursor:pointer} button:disabled{opacity:.5;cursor:default} :focus-visible{outline:3px solid var(--focus);outline-offset:3px} h1,h2,h3,p{margin:0} svg{width:21px;height:21px;display:block;flex:none} [data-icon]{display:inline-flex;vertical-align:middle} a,button{touch-action:manipulation}
+.sidebar{background:var(--dark);color:#02070c;width:var(--sidebar);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:30px 19px 23px;z-index:2}
+.brand{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:750;letter-spacing:-.65px;margin:1px 5px 57px;white-space:nowrap}.brand-light{font-weight:460;color:#212830}.brand-icon{width:37px;height:37px;border-radius:11px;background:#1a4372;color:#dce0e7;display:grid;place-items:center}
+.nav-caption{font-size:.69rem;font-weight:750;letter-spacing:.13em;color:#3b434c;padding:0 12px;margin-bottom:13px}.sidebar nav a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;margin:4px 0;color:#212830;font-size:.925rem;font-weight:550}.sidebar nav a:hover{background:#cbced2;color:#04101f}.sidebar nav a[aria-current]{background:#bcc1c9;color:#04101f;box-shadow:inset 3px 0 #1a4372}.sidebar nav a[aria-current] svg{color:#1a4372}.nav-active{margin-left:auto}.sidebar nav a[aria-current] .nav-active{width:6px;height:6px;background:#1a4372;border-radius:50%}
+.sidebar-bottom{border-top:1px solid #92959b;margin-top:auto;padding:19px 2px 0;display:flex;align-items:center;gap:10px;font-size:.8rem}.sidebar-bottom small{display:block;color:#2f3741;margin-top:3px;font-size:.74rem}.local-icon{background:#c2c5ca;color:#1a4372;padding:8px;border-radius:9px}.local-icon svg{width:17px;height:17px}
+.shell{margin-left:var(--sidebar);min-height:100vh}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);height:66px;padding:0 38px;background:#dde0e7}.breadcrumb,.top-date{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.875rem}.breadcrumb strong{color:var(--ink);font-weight:650}.breadcrumb svg,.top-date svg{width:15px;height:15px}
+main{max-width:1320px;margin:auto;padding:32px 38px 50px}.hero{overflow:hidden;position:relative;border:1px solid #808ea6;background:linear-gradient(105deg,#caced6,#bfc5ce);border-radius:19px;padding:30px 34px;min-height:228px;display:flex;align-items:center}.hero-copy{position:relative;z-index:1}.hero h1,.page-title h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.047em;font-size:clamp(2.38rem,4vw,3.65rem);line-height:1.03}.hero p,.page-title p{color:var(--muted);margin-top:10px;line-height:1.55}.hero .btn{margin-top:22px}.hero-art{position:absolute;inset:0 0 0 auto;width:43%;min-width:300px;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 65% 110%,#38679d35 0,transparent 66%)}.orbit{position:absolute;width:330px;height:330px;top:-46px;right:-37px;border:1px solid #1a43724d;border-radius:50%}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #1a43724d;border-radius:50%;inset:25px}.orbit:after{inset:51px}.sheet{position:absolute;width:135px;height:151px;border-radius:13px;right:98px;top:39px;border:1px solid #41648d;background:#7e8ca5;transform:rotate(16deg)}.sheet.front{right:126px;top:35px;transform:rotate(-12deg);background:#051426;box-shadow:0 15px 28px #e7eaef7d;padding:25px 19px}.sheet b{display:block;width:65%;height:5px;background:#909cb2;border-radius:6px;margin:3px 0 15px}.sheet-line{display:flex;align-items:center;gap:9px;margin:9px 0}.sheet-line span{border:1px solid #8290a8;color:#a4aebf;display:grid;place-items:center;border-radius:4px;width:15px;height:15px;font-size:10px;font-weight:bold}.sheet-line i{background:#405c7b;height:3px;border-radius:5px;width:52px}.art-check{position:absolute;right:76px;top:137px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#b4bccb;color:#06172a;border:3px solid #18375a;box-shadow:0 6px 12px #e7eaef69}.art-check svg{width:24px;height:24px}.spark{position:absolute;color:#1e436d;font-size:24px}.spark.one{right:63px;top:39px}.spark.two{right:290px;top:144px;font-size:19px}.spark.three{right:37px;top:113px;font-size:15px}
+.btn,.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;font-weight:650;min-height:42px;padding:9px 14px;border-radius:9px;font-size:.875rem;white-space:nowrap}.btn svg,.icon-btn svg{width:17px;height:17px}.btn.primary{background:var(--accent);color:#dfe2e8}.btn.primary:hover{background:#0c2d53}.btn.secondary,.icon-btn{background:var(--raised);border-color:var(--line);color:var(--ink)}.btn.secondary:hover,.icon-btn:hover{background:#a9acb1}.btn.quiet{background:transparent;color:var(--accent)}.btn.quiet:hover{background:#a9acb1}.btn.danger{color:#2e0600;background:#d6a49f;border-color:#9d5a53}.btn.danger:hover{background:#cb938c}.icon-btn{min-width:38px;min-height:36px;padding:7px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 27px}.stat{display:flex;align-items:center;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:15px 17px;min-height:89px}.stat-icon{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;flex:none}.stat-icon.amber{background:#bdc3ce;color:#1a4372}.stat-icon.blue{background:#a3b4cf;color:#001937}.stat-icon.lilac{background:#beafc5;color:#260b2c}.stat span:not(.stat-icon){display:block;color:var(--muted);font-size:.84rem}.stat strong{display:block;font-weight:720;font-size:1.58rem;line-height:1.1;margin-bottom:3px;letter-spacing:-.045em}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}.panel-head{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:1.16rem;letter-spacing:-.022em}.panel-head p{color:var(--muted);font-size:.875rem;margin-top:5px}.filters{display:flex;gap:9px}.search{position:relative;display:block}.search [data-icon]{position:absolute;left:11px;top:12px;color:var(--muted)}.search svg{width:16px;height:16px}.search input{padding-left:35px;width:195px}
+input,select,textarea{min-height:40px;border:1px solid #767a81;border-radius:8px;background:var(--input);color:var(--ink);padding:8px 10px;max-width:100%;font-size:.92rem} select{appearance:none;padding-right:29px;background:var(--input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e0d8cd' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 8px center no-repeat}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:.91rem}th{color:var(--muted);font-size:.79rem;font-weight:680;background:#c0c7d3;white-space:nowrap}th,td{padding:11px 14px;border-block-start:1px solid #adb6c6}th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px}td strong{display:block;font-weight:680}td small{display:block;color:var(--muted);margin-top:3px;font-size:.8rem}td .notes{white-space:pre-wrap;overflow-wrap:anywhere;max-width:330px}td .row-actions{justify-content:flex-end}.nowrap{white-space:nowrap}.row-actions{display:flex;gap:6px;align-items:center}.chip{display:inline-flex;align-items:center;gap:7px;border-radius:7px;border:1px solid var(--chip-border,#406a9b);background:var(--chip,#d9dde4);color:var(--chip-ink,#0b294c);padding:5px 9px;font-size:.84rem;font-weight:720;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;flex:none}.sample-foot{padding:10px 20px;color:var(--muted);font-size:.78rem;border-top:1px solid #adb6c6}.empty{padding:27px 20px;text-align:center;color:var(--muted);line-height:1.55}.empty strong{display:block;color:var(--ink);margin-bottom:3px}.page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:6px 0 24px}.page-title h1{font-size:clamp(2.35rem,4vw,3.25rem)}.help{color:var(--muted);font-size:.85rem;line-height:1.5}.calendar-help{padding:13px 20px;border-top:1px solid var(--line)}.calendar-help summary{cursor:pointer;color:var(--accent);font-weight:650;font-size:.875rem}.calendar-help p{margin-top:8px;max-width:720px}.calendar-help a{text-decoration:underline}
+dialog{background:var(--paper);color:var(--ink);width:min(555px,calc(100% - 28px));max-height:calc(100% - 32px);border:1px solid var(--line);border-radius:17px;box-shadow:0 20px 88px #f1f2f3b8;padding:0}dialog::backdrop{background:#f3f4f5db}.modal-head,.modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 22px}.modal-head{border-bottom:1px solid var(--line);box-shadow:inset 0 3px #1a4372}.modal-head h2{font-size:1.23rem;letter-spacing:-.025em}.modal-foot{justify-content:flex-end;border-top:1px solid var(--line)}.modal-body{padding:18px 22px;display:grid;gap:13px}.field{display:grid;gap:5px;font-size:.86rem;font-weight:650}.field input,.field select,.field textarea{width:100%;font-weight:400}.field textarea{min-height:76px;resize:vertical}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.toggle{display:flex;align-items:center;gap:8px;font-weight:650;font-size:.875rem}.toggle input{min-height:auto;accent-color:#002145;width:19px;height:19px}.error{color:#480a00;font-size:.85rem}.toast{position:fixed;bottom:20px;right:22px;z-index:5;background:#c5c9d2;color:var(--ink);border:1px solid #6d7b93;padding:12px 17px;border-radius:9px;box-shadow:0 5px 20px #f0f1f385;max-width:calc(100% - 44px)}
+@media(max-width:1020px){:root{--sidebar:194px}.sidebar{padding-inline:13px}.topbar{padding-inline:25px}main{padding-inline:25px}.hero{padding-inline:27px}.hero-art{width:38%;min-width:235px;transform-origin:right center;transform:scale(.88)}.filters{flex-wrap:wrap}.search input{width:170px}}
+@media(max-width:760px){.sidebar{position:static;width:auto;padding:13px 14px 9px}.brand{margin:0 0 9px}.brand-icon{width:31px;height:31px}.sidebar nav{display:flex;gap:4px;overflow:auto}.sidebar nav a{margin:0;padding:8px 10px;white-space:nowrap;font-size:.85rem;gap:6px}.sidebar nav svg{width:17px;height:17px}.nav-caption,.nav-active,.sidebar-bottom{display:none}.shell{margin:0}.topbar{height:47px;padding:0 15px}.top-date,.breadcrumb{font-size:.76rem}main{padding:16px 14px 34px}.hero{padding:20px;min-height:195px}.hero-art{opacity:.55;transform:scale(.66);min-width:222px;right:-20px}.hero-copy{max-width:75%}.hero p{font-size:.92rem}.hero .btn{margin-top:13px}.stats{margin:13px 0 17px;gap:7px}.stat{padding:9px;gap:6px;align-items:flex-start;flex-direction:column;min-height:0}.stat-icon{width:30px;height:30px}.stat-icon svg{width:17px;height:17px}.stat strong{font-size:1.25rem}.stat span:not(.stat-icon){font-size:.75rem}.panel-head,.page-title{align-items:flex-start;flex-direction:column}.panel-head{padding:13px}.filters{width:100%}.search{flex:1}.search input{width:100%}th:first-child,td:first-child{padding-left:13px}th:last-child,td:last-child{padding-right:13px}}
+@media(max-width:385px){.hero-art{opacity:.3;right:-35px}.hero-copy{max-width:none}.search{flex-basis:100%}.field-grid{grid-template-columns:1fr}.breadcrumb>span:first-child,.breadcrumb>[data-icon]{display:none}}
+
+input::placeholder, textarea::placeholder {
+  color: #37404b;
+  opacity: 1;
+}
+
+.plan-fields {
+  display: grid;
+  gap: 13px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 13px 13px;
+  background: #dce0e7;
+  border: 1px solid #838890;
+  border-radius: 11px;
+}
+
+.plan-fields legend {
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.interval-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 7px;
+}
+
+.interval-button {
+  position: relative;
+  cursor: pointer;
+}
+
+.interval-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.interval-button > span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  min-height: 39px;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid #767a81;
+  background: #c2c4c7;
+  color: #080e14;
+  font-size: .80rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.interval-button svg {
+  width: 13px;
+  height: 13px;
+}
+
+.interval-button input:not(:checked) + span [data-icon] {
+  display: none;
+}
+
+.interval-button:hover > span {
+  background: #b2b5ba;
+}
+
+.interval-button input:checked + span {
+  background: #96aecd;
+  border-color: #002145;
+  box-shadow: inset 0 0 0 1px #002145;
+  color: #000e1b;
+}
+
+.interval-button input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.custom-interval summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--accent);
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.custom-controls {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.custom-controls input {
+  width: 145px;
+}
+
+.plan-dates {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+
+.plan-dates strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .83rem;
+}
+
+.subjects-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 225px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.subject-picker {
+  display: grid;
+  gap: 5px;
+  padding: 8px;
+}
+
+.subject-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 7px 9px;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-align: left;
+  font-size: .9rem;
+  font-weight: 650;
+  background: transparent;
+}
+
+.subject-choice:hover {
+  background: var(--raised);
+}
+
+.subject-choice[aria-pressed="true"] {
+  background: var(--chip);
+  border-color: var(--chip-border);
+  color: var(--chip-ink);
+}
+
+.subject-choice .dot, .subject-detail-head .dot {
+  color: var(--chip-ink);
+}
+
+.subject-name, .subject-detail h2, .content-row strong, .content-row small {
+  overflow-wrap: anywhere;
+}
+
+.subject-count {
+  min-width: 24px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: var(--input);
+  color: var(--muted);
+  text-align: center;
+  font-size: .75rem;
+}
+
+.subject-detail-head, .subject-toolbar, .content-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.subject-detail-head {
+  padding: 14px 16px;
+  background: var(--chip);
+  color: var(--chip-ink);
+  border-bottom: 1px solid var(--chip-border);
+}
+
+.subject-detail h2 {
+  font-size: 1.15rem;
+}
+
+.subject-detail h2 .dot {
+  margin-right: 8px;
+  vertical-align: .12em;
+}
+
+.subject-content {
+  padding: 14px;
+}
+
+.subject-toolbar {
+  margin-bottom: 12px;
+}
+
+.subject-toolbar h3 {
+  font-size: 1rem;
+}
+
+.topic-list, .subtopic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.topic-list {
+  display: grid;
+  gap: 8px;
+}
+
+.topic-group {
+  background: var(--input);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.content-row {
+  padding: 6px 8px;
+}
+
+.content-row .row-actions {
+  flex: none;
+}
+
+.content-row .icon-btn {
+  min-width: 32px;
+  min-height: 34px;
+  padding: 6px;
+}
+
+.topic-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  padding: 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+button.topic-toggle:hover {
+  background: var(--raised);
+}
+
+.topic-toggle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+
+.topic-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.topic-label strong, .content-row small {
+  display: block;
+}
+
+.topic-label strong, .subtopic-row strong {
+  font-size: .9rem;
+}
+
+.content-row small {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-top: 2px;
+}
+
+.subtopic-list {
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 0 0 8px 8px;
+}
+
+.subtopic-row {
+  padding-left: 22px;
+}
+
+.subtopic-row + .subtopic-row {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 680px) {
+  .subjects-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .subject-picker {
+    display: flex;
+    overflow: auto;
+  }
+
+  .subject-choice {
+    flex: none;
+  }
+
+  .subject-content {
+    padding: 10px;
+  }
+
+  .subtopic-row {
+    padding-left: 12px;
+  }
+}
+
+.agenda-filters {
+  margin-bottom: 24px;
+}
+
+.agenda-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--input);
+}
+
+.agenda-tabs .btn {
+  background: transparent;
+  color: var(--muted);
+}
+
+.agenda-tabs .btn:hover {
+  background: var(--raised);
+}
+
+.agenda-tabs .btn[aria-pressed="true"] {
+  color: #001830;
+  border-color: #104078;
+  background: #acc2dc;
+}
+
+.agenda-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr minmax(130px, .8fr) minmax(130px, .8fr);
+  gap: 10px;
+  padding: 14px;
+}
+
+.agenda-fields .field {
+  min-width: 0;
+}
+
+.agenda-group {
+  margin-bottom: 22px;
+}
+
+.agenda-group header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.agenda-group header h2 {
+  font-size: 1rem;
+}
+
+.agenda-group header h2::first-letter {
+  text-transform: uppercase;
+}
+
+.agenda-group header span {
+  color: var(--muted);
+  font-size: .84rem;
+  white-space: nowrap;
+}
+
+.agenda-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 15px;
+  margin-top: 7px;
+  border-left: 4px solid var(--chip-border);
+}
+
+.review-copy h3 {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.review-notes {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: .87rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.review-controls {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+}
+
+.review-actions, .review-offsets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.review-actions {
+  justify-content: flex-end;
+}
+
+.review-offsets {
+  margin-top: 9px;
+}
+
+.review-offsets span, .review-status {
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.review-offsets span {
+  background: var(--input);
+  color: var(--muted);
+}
+
+.review-offsets .current, .review-status.scheduled {
+  background: #acc2dc;
+  color: #00172e;
+  border-color: #104078;
+}
+
+.review-status.late {
+  background: #c4cbd6;
+  border-color: #3a6493;
+  color: #0b2b4f;
+}
+
+.review-status.done {
+  background: #cce8dc;
+  border-color: #488765;
+  color: #0d3b1f;
+}
+
+.agenda-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 12px 14px;
+}
+
+.agenda-export .calendar-help {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 0;
+  border: 0;
+}
+
+.review-timeline ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.timeline-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.timeline-step > [data-icon] {
+  border-radius: 8px;
+  background: var(--input);
+  padding: 8px;
+  color: var(--accent);
+}
+
+.timeline-copy h3 {
+  font-size: .95rem;
+}
+
+.timeline-copy p {
+  margin-top: 4px;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1050px) {
+  .agenda-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .agenda-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-controls {
+    justify-items: start;
+  }
+
+  .review-actions {
+    justify-content: flex-start;
+  }
+
+  .timeline-step {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .timeline-step .review-controls {
+    grid-column: 2;
+  }
+}
+
+.centered-shell { margin-left: 0; }
+.entrance { max-width: 650px; margin: 10vh auto 0; padding: 28px; align-items: center; }
+.account-controls { display: flex; align-items: center; gap: 12px; }
+.backup-panel { display: grid; justify-items: start; gap: 12px; padding: 20px; margin-top: 16px; }
+.backup-panel h2 { font-size: 1.15rem; }
+.backup-confirm { display: flex; align-items: start; gap: 8px; }
+.backup-confirm input { min-height: auto; margin-top: .25em; accent-color: var(--accent); }
+.import-banner { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 38px 0; padding: 12px 16px; border-color: #808ea6; }
+.import-banner small { display: block; margin-top: 4px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .import-banner { margin: 12px 14px 0; flex-wrap: wrap; }
+  .account-controls .top-date { display: none; }
+  .account-controls .btn { min-height: 32px; padding: 4px 9px; }
+  .entrance { align-items: flex-start; }
+}
+
+.notebook-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.notebook-heading > span { display: grid; place-items: center; width: 43px; height: 43px; flex: none; border-radius: 11px; background: var(--accent); color: #dfe2e8; }
+.notebook-heading h1 { font-size: clamp(1.55rem, 3vw, 2.15rem); line-height: 1.1; letter-spacing: -.035em; }
+.notebook-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  padding: 5px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--dark);
+}
+.notebook-tabs .btn { min-height: 46px; font-size: .97rem; color: var(--muted); }
+.notebook-tabs .btn:hover { background: var(--raised); }
+.notebook-tabs [aria-current="page"] { background: #bcc1c9; border-color: #808ea6; color: var(--accent); }
+.notebook-form {
+  --notebook-form-padding: clamp(14px, 3vw, 24px);
+  display: grid;
+  gap: 16px;
+  overflow: visible;
+  padding: var(--notebook-form-padding);
+  border-top: 3px solid var(--accent);
+}
+.notebook-form h2 { font-size: 1.3rem; }
+.notebook-form .field, .notebook-filters .field { min-width: 0; }
+.notebook-form .field input, .notebook-form textarea, .notebook-filters input, .notebook-filters select { min-height: 46px; font-size: 1rem; }
+.notebook-form textarea { min-height: 99px; resize: vertical; }
+.notebook-form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.notebook-form-actions .btn { min-height: 46px; }
+.notebook-choices { min-width: 0; margin: 0; padding: 0; border: 0; }
+.notebook-choices legend { margin-bottom: 8px; padding: 0; font-size: .95rem; font-weight: 650; }
+.notebook-choices legend small { color: var(--muted); font: inherit; font-weight: 400; margin-left: 5px; }
+.notebook-options { display: grid; gap: 6px; }
+.notebook-options-subject { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.notebook-options-exam { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.notebook-options-category, .notebook-options-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.notebook-choice { display: grid; position: relative; cursor: pointer; min-width: 0; }
+.notebook-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.notebook-choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--notebook-tone) 6%, var(--dark));
+  color: var(--notebook-tone);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+.notebook-options-category .notebook-choice span { justify-content: flex-start; text-align: left; padding-inline: 9px; }
+.notebook-choice span i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: currentColor; }
+@media (hover: hover) {
+  .notebook-choice input:hover + span { border-color: var(--notebook-tone); }
+}
+.notebook-choice input:checked + span {
+  border-color: var(--notebook-tone);
+  background: color-mix(in srgb, var(--notebook-tone) 24%, var(--dark));
+  box-shadow: inset 0 -3px var(--notebook-tone);
+}
+.notebook-choice input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.tone-green { --notebook-tone: #1e6531; }
+.tone-lilac { --notebook-tone: #260049; }
+.tone-amber { --notebook-tone: #1a4372; }
+.tone-blue { --notebook-tone: #002b58; }
+.tone-coral { --notebook-tone: #5b0d00; }
+.tone-teal { --notebook-tone: #196255; }
+.tone-pink { --notebook-tone: #430020; }
+.tone-neutral { --notebook-tone: #212830; }
+.notebook-filters {
+  display: grid;
+  grid-template-columns: minmax(160px, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px 16px;
+}
+.notebook-results-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.notebook-results-count { color: var(--muted); font-size: .92rem; }
+.notebook-sort { display: flex; gap: 5px; }
+.notebook-sort .btn { min-height: 44px; padding-inline: 10px; font-size: .875rem; }
+.notebook-sort [aria-pressed="true"] { background: #b8bfcb; border-color: #808ea6; color: var(--accent); }
+.notebook-cards { display: grid; gap: 12px; }
+.notebook-card { padding: 15px 17px 0; border-top: 3px solid var(--line); }
+.notebook-card-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.notebook-card-title { min-width: 0; flex: 1 1 120px; }
+.notebook-card h2 { margin-top: 9px; font-size: 1.2rem; overflow-wrap: anywhere; }
+.notebook-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.notebook-card-tags { margin-top: 10px; }
+.notebook-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid color-mix(in srgb, var(--notebook-tone) 60%, var(--dark));
+  background: color-mix(in srgb, var(--notebook-tone) 12%, var(--dark));
+  color: var(--notebook-tone);
+  font-size: .875rem;
+  font-weight: 650;
+}
+.notebook-description { margin-top: 8px; line-height: 1.52; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.notebook-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .85rem;
+}
+.notebook-card-footer .btn { min-height: 44px; }
+.notebook-counter { display: flex; align-items: center; gap: 7px; width: fit-content; }
+.notebook-form .notebook-counter { gap: 10px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--dark); }
+.notebook-step {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.notebook-step:last-child { background: #b8bfcb; border-color: #808ea6; color: var(--accent); }
+.notebook-step:hover:not(:disabled) { border-color: var(--accent); }
+.notebook-count, .notebook-counter input { text-align: center; font-variant-numeric: tabular-nums; font-weight: 750; }
+.notebook-count { min-width: 2.25ch; color: var(--notebook-tone, var(--accent)); font-size: 1.18rem; }
+.notebook-counter-value { display: grid; justify-items: center; padding-bottom: 2px; }
+.notebook-counter-value span { font-size: .875rem; color: var(--muted); line-height: 1.08; }
+.notebook-counter input { width: 5ch; min-height: 28px; padding: 0 2px; border: 0; background: transparent; appearance: textfield; color: var(--accent); font-size: 1.28rem; }
+.notebook-counter input::-webkit-inner-spin-button, .notebook-counter input::-webkit-outer-spin-button { appearance: none; }
+@media (min-width: 620px) {
+  .notebook-options-tags { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 950px) {
+  .notebook-options-subject { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .sidebar nav { flex-wrap: wrap; overflow: visible; }
+  .sidebar nav a { min-height: 40px; }
+}
+@media (max-width: 620px) {
+  .notebook-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .notebook-filters .field:first-child { grid-column: 1 / -1; }
+  .notebook-form-actions {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+    margin: 0 calc(-1 * var(--notebook-form-padding)) calc(-1 * var(--notebook-form-padding));
+    padding: 9px var(--notebook-form-padding) calc(9px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 13px 13px;
+    background: var(--paper);
+  }
+  .notebook-form-actions .primary { flex: 1; }
+}
+@media (max-width: 380px) {
+  .notebook-card { padding-inline: 12px; }
+  .notebook-sort { width: 100%; }
+  .notebook-sort .btn { flex: 1; padding-inline: 6px; }
+}
+
+.card-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.study-card { padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.study-card .review-copy { flex: 1 1 270px; min-width: 0; }
+.study-card h2,.study-card h3,.study-card h4 { font-size: 1.1rem; margin: 5px 0 8px; overflow-wrap: anywhere; }
+.study-card .review-status { display: inline-block; }
+.card-agenda { display: grid; gap: 10px; margin-top: 16px; }
+.card-agenda h3 { font-size: 1.16rem; }
+.card-question { display: block; overflow-wrap: anywhere; }
+.card-question details p,.card-question blockquote { margin: 10px 0; white-space: pre-wrap; }
+.card-question summary { cursor: pointer; color: var(--accent); padding: 10px 0; }
+.card-dates { padding: 0; list-style: none; }
+.card-dates li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); gap: 8px; }
+
+[data-tone="0"]{--chip:#e3ecff;--chip-ink:#1f3f8f;--chip-border:#7f9fe0}
+[data-tone="1"]{--chip:#e1f3e6;--chip-ink:#1d5a33;--chip-border:#6db98a}
+[data-tone="2"]{--chip:#fff0cc;--chip-ink:#7a4b00;--chip-border:#d9a441}
+[data-tone="3"]{--chip:#eee4fb;--chip-ink:#4b2a7a;--chip-border:#a98bd6}
+[data-tone="4"]{--chip:#fde4ec;--chip-ink:#8a1f46;--chip-border:#e08aa8}
+[data-tone="5"]{--chip:#dcf3f5;--chip-ink:#0f5560;--chip-border:#5db7c3}
+
+/* Identidade: folha de caderno. Tinta azul, margem vermelha, abas coloridas por matéria */
+:root{--accent:#24408e;--focus:#e0655b;--margin:#d4493f;--ink:#16203a;--muted:#4a5572;--canvas:#eef1f4;--paper:#fcfcfa;--line:#c9d0dc;--raised:#e6ebf2;--input:#ffffff;--dark:#f7f8f6;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+body{background:var(--canvas);color:var(--ink)}
+.hero h1,.page-title h1,.brand,.notebook-heading h1,.panel-head h2,.modal-head h2{font-family:var(--serif)}
+.hero h1,.page-title h1,.notebook-heading h1{font-weight:600;letter-spacing:-.02em}
+.brand{font-size:1.28rem;letter-spacing:-.01em}.brand-light{color:var(--muted)}
+.nav-caption{display:none}
+.sidebar{background:var(--dark);border-right:1px solid var(--line)}
+.sidebar nav a{color:var(--muted)}
+.sidebar nav a:hover{background:var(--raised);color:var(--ink)}
+.sidebar nav a[aria-current]{background:#fff;color:var(--accent);box-shadow:inset 3px 0 var(--margin);font-weight:650}
+.sidebar nav a[aria-current] svg{color:var(--accent)}
+.brand-icon{background:var(--accent);color:#fff;border-radius:6px}
+.topbar{background:var(--paper);border-bottom-color:var(--line)}
+.hero{color:var(--ink);background:repeating-linear-gradient(to bottom,transparent 0 31px,#24408e1f 31px 32px),var(--paper);border:1px solid var(--line);border-radius:4px;padding-left:76px}
+.hero:before{content:"";position:absolute;inset:0 auto 0 52px;width:2px;background:var(--margin);opacity:.85}
+.hero-art{display:none}.hero-copy{max-width:640px}
+.panel,.stat,.agenda-card,.notebook-card,.study-card{background:var(--paper);border-color:var(--line);border-radius:4px;box-shadow:none}
+.agenda-card{border-left:4px solid var(--chip-border,var(--line))}
+.btn,.icon-btn,input,select,textarea{border-radius:5px}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:#1b3277}
+.btn.secondary,.icon-btn{background:#fff;color:var(--ink);border-color:#aeb8c9}
+.chip{border-radius:3px}
+input,select,textarea{background:#fff;color:var(--ink);border-color:#a9b4c7}
+th{background:var(--raised);color:var(--muted)}
+th,td{border-block-start-color:var(--line)}
+.toast{background:var(--ink);color:#fff;border-color:var(--ink)}
+dialog{background:var(--paper);color:var(--ink)}dialog::backdrop{background:#16203ab3}
+.modal-head{box-shadow:inset 0 3px var(--margin)}
+input::placeholder,textarea::placeholder{color:#6b7690}
+@media(max-width:760px){.hero{padding-left:56px}.hero:before{left:34px}}
+:root{--sidebar:252px}
+.notebook-tabs [aria-current="page"],.agenda-tabs [aria-current="page"],.agenda-tabs [aria-selected="true"]{background:#e3ecff;border-color:var(--accent);color:var(--accent)}
+.stat-icon.amber,.stat-icon.blue,.stat-icon.lilac{background:#e3ecff;color:var(--accent)}
+.stat-icon.lilac{background:#eee4fb;color:#4b2a7a}.stat-icon.amber{background:#fff0cc;color:#7a4b00}
+.btn.secondary:hover,.icon-btn:hover{background:var(--raised)}
+@media(max-width:1020px){:root{--sidebar:210px}}
+@media(max-width:760px){:root{--sidebar:0px}}
+
+/* Caderno de erros: disciplina livre, cor estável por data-tone */
+.notebook-card[data-tone]{border-top-color:var(--chip-border)}
+.notebook-chip[data-tone]{border-color:var(--chip-border);background:var(--chip);color:var(--chip-ink)}
+.field small{color:var(--muted);font-weight:400}
+
+/* ===== Visual suave: menos caixas, mais respiro, cantos generosos, sombras leves ===== */
+:root{--r-lg:22px;--r-md:16px;--r-sm:12px;--shadow:0 1px 2px #16203a0f,0 10px 28px -14px #24408e38;--shadow-soft:0 1px 2px #16203a0d,0 4px 14px -8px #24408e2e;--bg-a:#e7edfb;--bg-b:#f5f1fa}
+body{background:radial-gradient(1100px 520px at 85% -8%,#dfe8ff 0,transparent 60%),radial-gradient(900px 480px at -5% 105%,#f3e6f6 0,transparent 55%),var(--bg-b);background-attachment:fixed}
+.shell{background:transparent}
+.sidebar{background:transparent;border-right:0;padding:26px 16px 22px}
+.sidebar nav a{border-radius:999px;padding:11px 16px;margin:3px 0;font-weight:560;color:#3d4868;transition:background .15s,color .15s}
+.sidebar nav a:hover{background:#ffffffa6;color:var(--ink)}
+.sidebar nav a[aria-current]{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px #24408e99;font-weight:650}
+.sidebar nav a[aria-current] svg{color:#fff}
+.sidebar nav a[aria-current] .nav-active{background:#fff}
+.brand-icon{border-radius:12px;background:linear-gradient(135deg,#3c5fc9,#24408e);box-shadow:0 6px 14px -6px #24408e99}
+.sidebar-bottom{border-top:0;background:#ffffff99;border-radius:var(--r-md);padding:12px 14px;margin:0 2px}
+.local-icon{background:#e3ecff;color:var(--accent);border-radius:10px}
+.topbar{background:transparent;border-bottom:0;height:72px}
+.top-date{background:#ffffffb3;padding:8px 14px;border-radius:999px}
+.topbar .btn,.topbar .icon-btn{border-radius:999px}
+main{padding-top:14px}
+/* superfícies */
+.panel,.stat,.agenda-card,.notebook-card,.study-card,.subject-detail,.backup-panel,.sheet{background:#ffffffeb;border:0;border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.panel{overflow:hidden}
+.agenda-card{border-left:0;padding-left:22px;position:relative;box-shadow:var(--shadow-soft)}
+.agenda-card:before{content:"";position:absolute;left:10px;top:18px;bottom:18px;width:5px;border-radius:5px;background:var(--chip-border,#9fb0d6)}
+.notebook-card{border-top:0;position:relative;overflow:hidden}
+.notebook-card:before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--chip-border,#9fb0d6)}
+/* títulos */
+.page-title{margin:4px 0 22px}
+.page-title h1,.hero h1,.notebook-heading h1{font-size:clamp(2.2rem,4vw,3.1rem);letter-spacing:-.03em}
+.page-title p{font-size:1.02rem;color:#566180}
+.hero{border:0;border-radius:28px;box-shadow:var(--shadow);background:repeating-linear-gradient(to bottom,transparent 0 31px,#24408e17 31px 32px),#fffffff2}
+/* estatísticas como pílulas coloridas */
+.stats{gap:14px}
+.stat{padding:18px 20px;min-height:0;box-shadow:var(--shadow-soft)}
+.stat:nth-child(1){background:linear-gradient(135deg,#ffe9c4,#fff6e3)}
+.stat:nth-child(2){background:linear-gradient(135deg,#d9e6ff,#eef3ff)}
+.stat:nth-child(3){background:linear-gradient(135deg,#ebdcfb,#f7f0ff)}
+.stat strong{font-size:2rem;font-family:var(--serif);font-weight:600;letter-spacing:-.03em}
+.stat-icon{border-radius:14px;background:#ffffffcc!important;box-shadow:0 2px 8px -4px #24408e55}
+/* botões */
+.btn,.icon-btn{border-radius:999px;transition:transform .12s,box-shadow .15s,background .15s}
+.btn.primary{background:linear-gradient(135deg,#3a5cc6,#24408e);box-shadow:0 8px 18px -9px #24408ecc;padding-inline:20px}
+.btn.primary:hover{background:linear-gradient(135deg,#456ad6,#2a4aa3);transform:translateY(-1px)}
+.btn.secondary,.icon-btn{border:0;background:#fff;box-shadow:0 0 0 1px #d3daea,0 2px 6px -3px #24408e33}
+.btn.secondary:hover,.icon-btn:hover{background:#f1f5ff}
+/* chips e selos */
+.chip{border-radius:999px;padding:5px 12px;border-color:transparent;background:var(--chip,#e3ecff)}
+.review-offsets *,.review-status{border-radius:999px}
+/* campos */
+input,select,textarea{border-radius:var(--r-sm);border:0;background:#fff;box-shadow:0 0 0 1px #cdd6e8 inset;padding-inline:14px}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--accent) inset;outline:0}
+/* abas */
+.agenda-tabs,.notebook-tabs{background:#e6ecf9;border:0;border-radius:999px;padding:5px;gap:4px;box-shadow:none}
+.agenda-tabs .btn,.notebook-tabs .btn{box-shadow:none;background:transparent;border-radius:999px}
+.notebook-tabs [aria-current="page"],.agenda-tabs [aria-current="page"],.agenda-tabs [aria-selected="true"]{background:#fff;color:var(--accent);box-shadow:0 2px 8px -3px #24408e55;border:0}
+.agenda-filters{background:transparent;border:0}
+/* tabelas: linhas leves, sem cabeçalho cinza */
+th{background:transparent;text-transform:none;font-size:.8rem;color:#6a7594;border-bottom:1px solid #e4e9f4}
+th,td{border-block-start:0}
+tbody tr{border-top:1px solid #edf0f7}
+tbody tr:hover{background:#f6f8fe}
+/* diálogos e toast */
+dialog{border:0;border-radius:var(--r-lg);box-shadow:0 30px 80px -20px #16203a88}
+.modal-head{box-shadow:none;border-bottom:1px solid #e8ecf5}
+.modal-foot{border-top:1px solid #e8ecf5}
+.toast{border-radius:999px;padding:12px 20px;box-shadow:0 12px 30px -10px #16203a99}
+@media(max-width:760px){.sidebar{padding:12px 12px 6px}.sidebar nav a{padding:8px 13px}.topbar{height:52px}}
+/* ajustes finos do visual suave */
+.review-offsets span,.review-status{border:0;border-radius:999px;padding:4px 11px;background:#eef1f8;color:#4a5572;font-weight:650}
+.review-offsets .current,.review-status.scheduled{background:#dbe6ff;color:#1f3f8f}
+.review-status.late{background:#ffe2de;color:#9a2a1e}
+.review-status.done{background:#dcf3e4;color:#1d5a33}
+.notebook-chip{border:0;border-radius:999px;background:#eef1f8;color:#34406a}
+.notebook-card{padding-top:26px}
+.notebook-counter button,.notebook-counter .icon-btn{border-radius:999px;background:#eef1f8;border:0;box-shadow:none;color:var(--accent)}
+.notebook-counter button:hover{background:#dbe6ff}
+.card-question,.study-card h3{font-family:var(--serif)}
+tbody tr:last-child{border-bottom:0}
+.agenda-tabs [aria-pressed="true"]{background:#fff;color:var(--accent);border:0;box-shadow:0 2px 8px -3px #24408e55}
+.agenda-tabs [aria-pressed="false"]{border:0;background:transparent;color:#4a5572}
+.notebook-step{border-radius:999px;border:0;background:#eef1f8;color:var(--accent);box-shadow:none}
+.notebook-step:hover:not(:disabled){background:#dbe6ff}
+.notebook-step[data-action="notebook-plus"]{background:#dbe6ff}
+.subject-choice{border-radius:14px;border:0}.subject-choice[aria-pressed="true"]{background:#e3ecff;box-shadow:0 0 0 1px #9fb4e6 inset}
+.subject-detail-head{border-radius:var(--r-lg) var(--r-lg) 0 0;border-bottom:0}
+.topic-row,.subtopic-row{border-radius:14px;border:0;background:#f4f6fc}
+
+.account-controls .btn{display:none}</style>
+
+</head>
+<body>
+<aside class="sidebar" id="sidebar" hidden>
+  <a class="brand" href="#hoje"><span class="brand-icon" data-icon="layers"></span><span>Revisão<span class="brand-light"> em Dia</span></span></a>
+  <nav aria-label="Menu principal">
+    <div class="nav-caption">ÁREA DE ESTUDOS</div>
+    <a href="#hoje" data-page="hoje"><span data-icon="clock"></span>Hoje <span class="nav-active"></span></a>
+    <a href="#agenda" data-page="agenda"><span data-icon="calendar"></span>Agenda <span class="nav-active"></span></a>
+    <a href="#materias" data-page="materias"><span data-icon="layers"></span>Disciplinas <span class="nav-active"></span></a>
+    <a href="#cards" data-page="cards"><span data-icon="book"></span>Cards <span class="nav-active"></span></a>
+    <a href="#erros" data-page="erros"><span data-icon="notebook"></span>Caderno de erros <span class="nav-active"></span></a>
+    <a href="#historico" data-page="historico"><span data-icon="history"></span>Histórico <span class="nav-active"></span></a>
+    <a href="#backup" data-page="backup"><span data-icon="download"></span>Backup <span class="nav-active"></span></a>
+  </nav>
+  <div class="sidebar-bottom"><div class="local-icon" data-icon="check"></div><div><strong>Conta pessoal</strong><small>Salvo no seu Google Drive</small></div></div>
+</aside>
+<div class="shell" id="app-shell">
+  <header class="topbar" id="topbar" hidden><div class="breadcrumb"><span>Área de estudos</span><span data-icon="chevron"></span><strong id="crumb">Hoje</strong></div><div class="account-controls"><time id="top-date" class="top-date"></time></div></header>
+  <div id="import-banner" class="panel import-banner" hidden><p><strong>Histórico encontrado neste navegador</strong><small>Importe suas disciplinas, revisões e agenda para esta conta.</small></p><button type="button" class="btn primary" data-action="import-legacy">Importar dados locais</button></div>
+  <main id="view"></main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>// Ponte: o app chama fetch("/api/study-state"); aqui isso vira google.script.run.
+(function(){
+  const chamar=(fn,...args)=>new Promise((ok,erro)=>google.script.run.withSuccessHandler(ok).withFailureHandler(erro)[fn](...args));
+  const resposta=(obj,status)=>new Response(JSON.stringify(obj),{status:status||200,headers:{"Content-Type":"application/json"}});
+  const original=window.fetch.bind(window);
+  window.fetch=async function(url,opt){
+    if(String(url).indexOf("/api/study-state")===-1) return original(url,opt);
+    if(opt&&opt.method==="PUT"){
+      const r=JSON.parse(await chamar("apiSalvar",opt.body));
+      return resposta(r.status===200?{revision:r.revision}:{error:r.status},r.status);
+    }
+    return resposta(JSON.parse(await chamar("apiCarregar")));
+  };
+})();
+</script><script>"use strict";
+if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+// Mapa só de rótulos legados: erros antigos guardam o id ("fisica"); novos guardam texto livre.
+const notebookSubjects = {
+  biologia: { label: "Biologia", short: "Bio", tone: "green" },
+  fisica: { label: "Física", short: "Fís", tone: "amber" },
+  quimica: { label: "Química", short: "Quím", tone: "lilac" },
+  matematica: { label: "Matemática", short: "Mat", tone: "blue" },
+  portugues: { label: "Português", short: "Port", tone: "amber" },
+  historia: { label: "História", short: "Hist", tone: "coral" },
+  geografia: { label: "Geografia", short: "Geo", tone: "teal" },
+  humanidades: { label: "Humanidades", short: "Hum", tone: "pink" },
+  literatura: { label: "Literatura", short: "Lit", tone: "amber" }
+};
+const notebookExams = {
+  enem: { label: "ENEM", tone: "amber" },
+  fuvest: { label: "FUVEST", tone: "blue" },
+  unicamp: { label: "UNICAMP", tone: "teal" },
+  vunesp: { label: "VUNESP", tone: "lilac" }
+};
+const notebookCategories = {
+  conceitual: { label: "Conceitual", tone: "blue" },
+  conta: { label: "Conta (cálculo)", tone: "coral" },
+  leitura: { label: "Leitura", tone: "amber" },
+  lacuna: { label: "Lacuna", tone: "lilac" },
+  cronico: { label: "Crônico", tone: "coral" },
+  distracao: { label: "Distração", tone: "teal" },
+  interpretacao: { label: "Interpretação", tone: "neutral" }
+};
+const notebookLimits = { topic: 160, subject: 100, exam: 100, description: 3000, occurrences: 9999 };
+const validNotebookSubject = value => typeof value === "string" && Boolean(value.trim()) && value.trim().length <= notebookLimits.subject;
+const validNotebookExam = value => typeof value === "string" && value.trim().length <= notebookLimits.exam;
+const notebookSubject = value => (Object.hasOwn(notebookSubjects,value) ? notebookSubjects[value].label : value.trim());
+const notebookExam = value => Object.values(notebookExams).find(option=>option.label.toLowerCase()===value.toLowerCase()) ??
+  {label:value,tone:"neutral"};
+const notebookTags = {
+  frequente: { label: "Frequente", tone: "amber" },
+  extremo: { label: "Extremo", tone: "coral" },
+  rapido: { label: "Rápido", tone: "blue" },
+  "cai-sempre": { label: "Cai sempre", tone: "teal" }
+};
+const cardFields = {
+  materia: {label:"Disciplina",limit:80,required:true},
+  assunto: {label:"Assunto",limit:160,required:true},
+  subtopico: {label:"Subtópico",limit:160},
+  pergunta: {label:"Pergunta",limit:1000,required:true,multiline:true},
+  resposta: {label:"Resposta",limit:4000,required:true,multiline:true},
+  trecho_origem: {label:"Trecho de origem",limit:4000,multiline:true},
+  fonte: {label:"Fonte",limit:500}
+};
+const cardStatus = {pending:"a revisar",approved:"aprovado"};
+const normalizeCardText = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s+/g," ").trim();
+const cardKey = card => normalizeCardText(card.pergunta).replace(/[?!.]+$/,"").trim();
+
+function validCardFields(card) {
+  return Boolean(card && Object.entries(cardFields).every(([key,{limit,required}]) =>
+    typeof card[key] === "string" && card[key].length <= limit && (!required || card[key].trim())
+  ) && cardKey(card));
+}
+
+function importedCards(input, existing, makeId) {
+  const list = Array.isArray(input) ? input : input?.cards;
+  if (!Array.isArray(list) || !list.length) throw new Error("O JSON precisa conter uma lista de cards.");
+  const seen = new Set(existing.map(cardKey));
+  const added = [];
+  let duplicates = 0;
+  for (const [index,row] of list.entries()) {
+    const card = Object.fromEntries(Object.entries(cardFields).map(([key,rule]) => {
+      const value = row?.[key];
+      return [key,typeof value === "string" ? value.trim() : !rule.required && value == null ? "" : value];
+    }));
+    if (!validCardFields(card)) throw new Error("Card " + (index + 1) + ": confira os campos obrigatórios e seus limites.");
+    const key = cardKey(card);
+    if (seen.has(key)) { duplicates++; continue; }
+    seen.add(key);
+    added.push({...card,id:makeId(),status:cardStatus.pending,revisoes:[]});
+  }
+  return {added,duplicates};
+}
+
+function scheduleCard(card, offsets, dayForOffset) {
+  return {...card,status:cardStatus.approved,revisoes:offsets.map(intervalo=>({intervalo,dia:dayForOffset(intervalo)}))};
+}
+const notebookFilter = { query: "", subject: "", category: "", sort: "recent" };
+const notebookRows = () => state.errors ?? [];
+const findNotebookError = id => notebookRows().find(row => row.id === id);
+const notebookNumber = new Intl.NumberFormat("pt-BR");
+const notebookPlural = (number, one, many) => notebookNumber.format(number) + " " + (number === 1 ? one : many);
+const notebookSort = { recent: "Recente", occurrences: "Ocorrências", subject: "Disciplina" };
+
+const notebookTone = label => {
+  let hash = 0;
+  for (const char of accentless(label.trim())) hash = (hash * 31 + char.codePointAt(0)) >>> 0;
+  return hash % 6;
+};
+const notebookSubjectKey = value => accentless(notebookSubject(value));
+function notebookSubjectOptions() {
+  const labels = new Map();
+  for (const row of notebookRows()) labels.set(notebookSubjectKey(row.subject),notebookSubject(row.subject));
+  return [...labels.values()].sort((a,b) => a.localeCompare(b,"pt-BR"));
+}
+
+function notebookChoices(name, title, choices, selected, multiple = false) {
+  return `<fieldset class="notebook-choices"><legend>${title}${multiple ? ' <small>opcional</small>' : ""}</legend>
+    <div class="notebook-options notebook-options-${name}">
+      ${Object.entries(choices).map(([value, option]) => `<label class="notebook-choice tone-${option.tone}" title="${option.label}">
+        <input type="${multiple ? "checkbox" : "radio"}" name="${name}" value="${value}" aria-label="${option.label}"
+          ${(multiple ? selected.includes(value) : selected === value) ? "checked" : ""} ${multiple ? "" : "required"}>
+        <span>${name === "category" ? '<i aria-hidden="true"></i>' : ""}${option.short ?? option.label}</span>
+      </label>`).join("")}
+    </div></fieldset>`;
+}
+
+function notebookCounter(occurrences, row = null) {
+  const controls = [
+    { sign: "−", label: "Diminuir ocorrências", action: "notebook-minus", disabled: occurrences === 0 },
+    { sign: "+", label: "Aumentar ocorrências", action: "notebook-plus", disabled: occurrences === notebookLimits.occurrences }
+  ];
+  const control = ({ sign, label, action, disabled }) => `<button class="notebook-step" type="button"
+    data-action="${action}" data-id="${row?.id ?? ""}" aria-label="${label}${row ? " de " + safe(row.topic) : ""}"
+    ${disabled ? "disabled" : ""}>${sign}</button>`;
+  const value = row
+    ? `<span class="notebook-count" aria-label="${notebookPlural(occurrences,"ocorrência","ocorrências")}">${notebookNumber.format(occurrences)}</span>`
+    : `<div class="notebook-counter-value"><input type="number" name="occurrences" aria-label="Número de ocorrências" inputmode="numeric"
+        min="0" max="${notebookLimits.occurrences}" step="1" value="${occurrences}" required><span>vezes</span></div>`;
+  return `<div class="notebook-counter">${control(controls[0])}${value}${control(controls[1])}</div>`;
+}
+
+function notebookForm(row) {
+  return `<form id="notebook-form" class="panel notebook-form" data-id="${row?.id ?? ""}">
+    <h2>${row ? "Editar erro" : "Registrar novo erro"}</h2>
+    <label class="field">Disciplina<input name="subject" list="notebook-subjects" maxlength="${notebookLimits.subject}" value="${safe(row?notebookSubject(row.subject):"")}"
+      placeholder="Ex. Cálculo II" autocomplete="off" required></label>
+    <datalist id="notebook-subjects">${[...new Map([...(state.nodes??[]).filter(node=>node.parent===null).map(node=>node.name),...notebookSubjectOptions()].map(label=>[accentless(label.trim()),label])).values()]
+      .map(label=>`<option value="${safe(label)}"></option>`).join("")}</datalist>
+    <label class="field">Origem (prova, lista, aula…) <small>opcional</small><input name="exam" maxlength="${notebookLimits.exam}" value="${safe(row?notebookExam(row.exam).label:"")}"
+      placeholder="Ex. Prova 1, Lista 3 ou Aula 12"></label>
+    <label class="field">Assunto / tema
+      <input name="topic" maxlength="${notebookLimits.topic}" placeholder="Ex. Eletrodinâmica" value="${safe(row?.topic)}" required>
+    </label>
+    ${notebookChoices("category","Categoria do erro",notebookCategories,row?.category ?? "conceitual")}
+    ${notebookChoices("tags","Selos",notebookTags,row?.tags ?? [],true)}
+    <fieldset class="notebook-choices"><legend>Ocorrências</legend>${notebookCounter(row?.occurrences ?? 1)}</fieldset>
+    <label class="field">Descrição do erro
+      <textarea name="description" rows="4" maxlength="${notebookLimits.description}" placeholder="O que você errou? Por que isso aconteceu?">${safe(row?.description)}</textarea>
+    </label>
+    <p class="error" id="notebook-form-error" role="alert" hidden></p>
+    <div class="notebook-form-actions">
+      <a class="btn secondary" href="#erros">Cancelar</a>
+      <button class="btn primary" type="submit">${icon("check")}${row ? "Salvar alterações" : "Salvar erro"}</button>
+    </div>
+  </form>`;
+}
+
+function notebookChip(option) {
+  return `<span class="notebook-chip tone-${option.tone}">${safe(option.label)}</span>`;
+}
+
+function notebookCard(row) {
+  const subject = notebookSubject(row.subject);
+  const exam = notebookExam(row.exam);
+  return `<article class="panel notebook-card" data-tone="${notebookTone(subject)}">
+    <div class="notebook-card-top">
+      <div class="notebook-card-title">
+        <div class="notebook-chips"><span class="notebook-chip" data-tone="${notebookTone(subject)}">${safe(subject)}</span>${exam.label.trim() ? notebookChip(exam) : ""}${notebookChip(notebookCategories[row.category])}</div>
+        <h2>${safe(row.topic)}</h2>
+      </div>
+      ${notebookCounter(row.occurrences,row)}
+    </div>
+    ${row.description ? `<p class="notebook-description">${safe(row.description)}</p>` : ""}
+    ${row.tags?.length ? `<div class="notebook-chips notebook-card-tags" aria-label="Selos">${row.tags.map(tag => notebookChip(notebookTags[tag])).join("")}</div>` : ""}
+    <footer class="notebook-card-footer">
+      <span>Atualizado em ${displayDate(row.updatedDay)}</span>
+      <a class="btn secondary" href="#erros/editar/${row.id}" aria-label="Editar ${safe(row.topic)}">${icon("edit")}Editar</a>
+    </footer>
+  </article>`;
+}
+
+function filteredNotebookRows(rows, filters) {
+  const query = accentless(filters.query.trim());
+  return rows.filter(row =>
+    (!filters.subject || notebookSubjectKey(row.subject) === accentless(filters.subject)) &&
+    (!filters.category || row.category === filters.category) &&
+    (!query || accentless([row.topic,row.description,notebookSubject(row.subject),notebookExam(row.exam).label].join(" ")).includes(query))
+  ).sort((a,b) => {
+    if (filters.sort === "occurrences" && a.occurrences !== b.occurrences) return b.occurrences - a.occurrences;
+    if (filters.sort === "subject") {
+      const comparison = notebookSubject(a.subject).localeCompare(notebookSubject(b.subject),"pt-BR");
+      if (comparison) return comparison;
+    }
+    return b.updatedAt - a.updatedAt;
+  });
+}
+
+function notebookResults() {
+  const rows = filteredNotebookRows(notebookRows(),notebookFilter);
+  return `<div class="notebook-results-bar"><p class="notebook-results-count" role="status">${notebookPlural(rows.length,"erro encontrado","erros encontrados")}</p>
+    <div class="notebook-sort" role="group" aria-label="Ordenar erros">
+      ${Object.entries(notebookSort).map(([key,label]) => `<button class="btn secondary" type="button" data-action="notebook-sort" data-id="${key}"
+        aria-pressed="${notebookFilter.sort === key}">${label}</button>`).join("")}
+    </div></div>
+    <div class="notebook-cards">${rows.length ? rows.map(notebookCard).join("") : `<div class="panel">${notebookRows().length
+      ? empty("Nenhum erro encontrado","Altere os filtros ou a busca.")
+      : empty("Nenhum erro registrado",'<a class="btn primary" href="#erros/registrar">Registrar primeiro erro</a>')}</div>`}</div>`;
+}
+
+function notebookSubjectSelect() {
+  const options = notebookSubjectOptions();
+  if (!options.some(label => accentless(label) === accentless(notebookFilter.subject))) notebookFilter.subject = "";
+  return `<label class="field">Disciplina<select data-notebook-filter="subject">
+    <option value="">Todas</option>
+    ${options.map(label => `<option value="${safe(label)}" ${accentless(label) === accentless(notebookFilter.subject) ? "selected" : ""}>${safe(label)}</option>`).join("")}
+  </select></label>`;
+}
+
+function notebookSelect(key, label, choices) {
+  return `<label class="field">${label}<select data-notebook-filter="${key}">
+    <option value="">Todas</option>
+    ${Object.entries(choices).map(([value, option]) => `<option value="${value}" ${notebookFilter[key] === value ? "selected" : ""}>${option.label}</option>`).join("")}
+  </select></label>`;
+}
+
+function notebookPage(section, id) {
+  const editing = section === "editar";
+  const formPage = section === "registrar" || editing;
+  const row = editing ? findNotebookError(id) : null;
+  return `<header class="notebook-heading"><span>${icon("notebook")}</span><h1>Caderno de erros</h1></header>
+    <nav class="notebook-tabs" aria-label="Caderno de erros">
+      <a class="btn" href="#erros" ${formPage ? "" : 'aria-current="page"'}>${icon("book")}Lista</a>
+      <a class="btn" href="#erros/registrar" ${formPage ? 'aria-current="page"' : ""}>${icon("plus")}Registrar</a>
+    </nav>
+    ${formPage ? (editing && !row
+      ? `<div class="panel">${empty("Erro indisponível",'<a class="btn secondary" href="#erros">Voltar à lista</a>')}</div>`
+      : notebookForm(row)) : `
+      <div class="panel notebook-filters">
+        <label class="field">Buscar<input type="search" data-notebook-filter="query" value="${safe(notebookFilter.query)}" placeholder="Tema, origem ou descrição"></label>
+        ${notebookSubjectSelect()}
+        ${notebookSelect("category","Categoria",notebookCategories)}
+      </div>
+      <div id="notebook-results">${notebookResults()}</div>`}`;
+}
+
+function updateNotebookFilter(target) {
+  notebookFilter[target.dataset.notebookFilter] = target.value;
+  $("#notebook-results").innerHTML = notebookResults();
+}
+
+function sortNotebookRows(key) {
+  notebookFilter.sort = key;
+  $("#notebook-results").innerHTML = notebookResults();
+  view.querySelector('.notebook-sort [aria-pressed="true"]').focus();
+}
+
+async function saveNotebookError(event) {
+  const form = event.target;
+  if (form.id !== "notebook-form") return;
+  event.preventDefault();
+  if (saving) return;
+
+  const data = new FormData(form);
+  const topic = data.get("topic").trim();
+  const error = form.querySelector("#notebook-form-error");
+  if (!topic) {
+    error.textContent = "Informe o assunto ou tema do erro.";
+    error.hidden = false;
+    form.elements.topic.focus();
+    return;
+  }
+  const existing = findNotebookError(form.dataset.id);
+  const subject = data.get("subject").trim();
+  if (!validNotebookSubject(subject)) {
+    error.textContent = "Informe a disciplina.";
+    error.hidden = false;
+    form.elements.subject.focus();
+    return;
+  }
+  const exam = data.get("exam").trim();
+  if (!validNotebookExam(exam)) {
+    error.textContent = "A origem pode ter até " + notebookLimits.exam + " caracteres.";
+    error.hidden = false;
+    form.elements.exam.focus();
+    return;
+  }
+  const row = {
+    id: existing?.id ?? uid(),
+    subject: existing && notebookSubject(existing.subject) === subject ? existing.subject : subject,
+    exam: existing && notebookExam(existing.exam).label === exam ? existing.exam : exam,
+    topic,
+    category: data.get("category"),
+    tags: data.getAll("tags"),
+    occurrences: Number(data.get("occurrences")),
+    description: data.get("description").trim(),
+    updatedDay: today(),
+    updatedAt: Date.now()
+  };
+  const errors = existing ? notebookRows().map(item => item.id === row.id ? row : item) : [...notebookRows(),row];
+  error.hidden = true;
+  const submit = event.submitter;
+  if (submit) submit.disabled = true;
+  const path = location.hash;
+  try {
+    if (await commit({...state,errors},existing ? "Alterações salvas." : "Erro registrado.")) {
+      if (location.hash === path) location.hash = "erros";
+    }
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+}
+
+function stepNotebookForm(input, amount) {
+  const current = input.valueAsNumber;
+  input.value = Math.min(notebookLimits.occurrences,Math.max(0,(Number.isInteger(current) ? current : 0) + amount));
+  updateNotebookStepper(input);
+}
+
+function updateNotebookStepper(input) {
+  const form = input.form;
+  form.querySelector('[data-action="notebook-minus"]').disabled = input.valueAsNumber <= 0;
+  form.querySelector('[data-action="notebook-plus"]').disabled = input.valueAsNumber >= notebookLimits.occurrences;
+}
+
+async function stepNotebookCounter(button, amount) {
+  if (saving) return;
+  const { id, action } = button.dataset;
+  if (!id) {
+    stepNotebookForm(button.form.elements.occurrences,amount);
+    return;
+  }
+  const row = findNotebookError(id);
+  if (!row) return;
+  const occurrences = row.occurrences + amount;
+  if (occurrences < 0 || occurrences > notebookLimits.occurrences) return;
+  const errors = notebookRows().map(item => item.id === id
+    ? {...item,occurrences,updatedDay:today(),updatedAt:Date.now()}
+    : item);
+  if (await commit({...state,errors},"Ocorrências atualizadas.")) {
+    const replacement = view.querySelector(`[data-action="${action}"][data-id="${id}"]`);
+    if (replacement?.disabled) replacement.parentElement.querySelector("button:not(:disabled)")?.focus();
+    else replacement?.focus();
+  }
+}
+const questionCards = () => state.cards ?? [];
+const findCard = id => questionCards().find(card=>card.id===id);
+const cardStatusLabel = card => card.status===cardStatus.approved ? "Aprovado" : "A revisar";
+
+function cardsPage(section,id) {
+  if (section==="revisar") return cardReviewPage(id);
+  const tools=button("Importar JSON","download","import-cards")+" "+button("Novo card","plus","edit-card","","primary");
+  return pageTitle("Cards","Perguntas e respostas para revisão espaçada.",`<div class="card-tools">${tools}</div>`)+
+    (questionCards().length ? `<div class="notebook-cards">${questionCards().map(card=>`
+      <article class="panel study-card">
+        <div class="review-copy"><p class="help">${safe([card.materia,card.assunto,card.subtopico].filter(Boolean).join(" / "))}</p>
+          <h2>${safe(card.pergunta)}</h2><span class="review-status ${card.status===cardStatus.approved?"done":"scheduled"}">${cardStatusLabel(card)}</span>
+        </div>
+        <div class="card-tools">
+          ${button("Editar","edit","edit-card",card.id)}
+          ${card.status===cardStatus.pending?button("Aprovar","check","approve-card",card.id,"primary"):
+            `<a class="btn secondary" href="#cards/revisar/${card.id}">Revisar</a>`}
+        </div>
+      </article>`).join("")}</div>` : `<div class="panel">${empty("Nenhum card","Crie um card ou importe um arquivo JSON.")}</div>`);
+}
+
+function editCard(id) {
+  const card = findCard(id);
+  const fields = Object.entries(cardFields).map(([key,rule])=>{
+    const attributes = `name="${key}" maxlength="${rule.limit}" ${rule.required?"required":""}`;
+    return `<label class="field">${rule.label}${rule.multiline?
+      `<textarea ${attributes}>${safe(card?.[key])}</textarea>`:
+      `<input ${attributes} value="${safe(card?.[key])}">`}</label>`;
+  }).join("");
+  dialog(card?"Editar card":"Novo card",fields,"Salvar card",async form=>{
+    const data = Object.fromEntries(Object.keys(cardFields).map(key=>[key,String(form.get(key)??"").trim()]));
+    if (!validCardFields(data)) return "Preencha disciplina, assunto, pergunta e resposta.";
+    if (questionCards().some(other=>other.id!==card?.id && cardKey(other)===cardKey(data))) return "Já existe um card para essa pergunta.";
+    const next = card ? {...card,...data} : {...data,id:uid(),status:cardStatus.pending,revisoes:[]};
+    if (!(await saveCard(next,"Card salvo."))) return "O card não foi salvo. Confira o aviso ou recarregue a página.";
+  });
+}
+
+function saveCard(card,message) {
+  const cards = findCard(card.id) ? questionCards().map(item=>item.id===card.id?card:item) : [...questionCards(),card];
+  return commit({...state,cards},message);
+}
+
+function importCards() {
+  dialog("Importar cards",'<p class="help">Os cards importados ficam a revisar. Perguntas repetidas são ignoradas.</p><label class="field">Arquivo JSON<input type="file" name="cards" accept=".json,application/json" required></label>',
+    "Importar JSON",async (form,element)=>{
+      const file=form.get("cards");
+      if (!file?.size || file.size>maxBackupBytes) return "Selecione um arquivo JSON de até 513 KB.";
+      let input;
+      try {input=JSON.parse(await file.text());} catch {return "O arquivo não contém JSON válido.";}
+      if (!modal.open || !modalContent.contains(element)) return;
+      let batch;
+      try {batch=importedCards(input,questionCards(),uid);} catch (error) {return error.message;}
+      if (!batch.added.length) return "Nenhum card novo. As perguntas já estão no caderno de cards.";
+      const message = `${batch.added.length} card(s) importado(s). ${batch.duplicates} duplicado(s) ignorado(s).`;
+      if (!(await commit({...state,cards:[...questionCards(),...batch.added]},message))) return "A importação não foi salva. Confira o aviso ou recarregue a página.";
+    });
+}
+
+function approveCard(id) {
+  const card = findCard(id);
+  if (card?.status!==cardStatus.pending) return;
+  const start = today();
+  dialog("Aprovar e programar",`<p class="help">${safe(card.pergunta)}</p><input type="hidden" name="day" value="${start}">${scheduleFields(true)}`,
+    "Aprovar card",async form=>{
+      const offsets=selectedOffsets(form);
+      if (!offsets.length) return "Escolha pelo menos um intervalo.";
+      const next=scheduleCard(card,offsets,offset=>shift(start,offset));
+      if (!(await saveCard(next,"Card aprovado e incluído na agenda."))) return "A aprovação não foi salva. Confira o aviso ou recarregue a página.";
+    });
+  bindSchedule(modal.querySelector("form"));
+}
+
+function cardReviewPage(id) {
+  const card=findCard(id);
+  const back='<a class="btn secondary" href="#cards">Voltar aos cards</a>';
+  if (card?.status!==cardStatus.approved) return pageTitle("Revisão de card","A revisão fica disponível após a aprovação.",back);
+  return pageTitle("Revisão de card",safe([card.materia,card.assunto,card.subtopico].filter(Boolean).join(" / ")),back)+`
+    <article class="panel study-card card-question">
+      <h2>${safe(card.pergunta)}</h2>
+      <details><summary>Revelar resposta</summary><p>${safe(card.resposta)}</p>
+      ${card.trecho_origem?`<blockquote>${safe(card.trecho_origem)}</blockquote>`:""}
+      ${card.fonte?`<p class="help">Fonte · ${safe(card.fonte)}</p>`:""}
+      <ul class="card-dates">${card.revisoes.map(step=>`<li><span>${displayDate(step.dia)} · ${intervalLabel(step.intervalo)}</span>
+        ${step.concluidaEm?`<span class="review-status done">Concluída em ${displayDate(step.concluidaEm)}</span>`:
+          button("Concluir","check","complete-card-review",card.id+"/"+step.intervalo)}</li>`).join("")}</ul>
+      </details>
+    </article>`;
+}
+
+function completeCardReview(key) {
+  const [id,offset]=key.split("/");
+  const card=findCard(id);
+  if (card?.status!==cardStatus.approved) return;
+  const step=card.revisoes.find(item=>item.intervalo===Number(offset));
+  if (!step || step.concluidaEm) return;
+  const revisoes=card.revisoes.map(item=>item===step?{...item,concluidaEm:today()}:item);
+  return saveCard({...card,revisoes},"Revisão do card concluída.");
+}
+
+function openCardReviews() {
+  return questionCards().filter(card=>card.status===cardStatus.approved)
+    .flatMap(card=>card.revisoes.filter(step=>!step.concluidaEm).map(step=>({card,step})));
+}
+function cardReviewSection(rows,title) {
+  return rows.length ? `<section class="card-agenda"><h3>${title}</h3>${rows.map(({card,step})=>`
+    <article class="panel study-card"><div class="review-copy"><p class="help">${safe(card.materia)} · ${displayDate(step.concluidaEm??step.dia)} · ${intervalLabel(step.intervalo)}</p>
+      <h4>${safe(card.pergunta)}</h4></div><a class="btn secondary" href="#cards/revisar/${card.id}">Revisar card</a></article>`).join("")}</section>` : "";
+}
+function cardAgendaResults() {
+  const {status,subject,node,start,end}=agendaFilter;
+  const current=today();
+  const pickedSubject=find(subject)?.name;
+  const pickedContent=find(node)?.name;
+  const rows=questionCards().filter(card=>card.status===cardStatus.approved &&
+    (!pickedSubject || normalizeCardText(card.materia)===normalizeCardText(pickedSubject)) &&
+    (!pickedContent || [card.assunto,card.subtopico].some(name=>normalizeCardText(name)===normalizeCardText(pickedContent))))
+    .flatMap(card=>card.revisoes.map(step=>({card,step}))).filter(({step})=>{
+      const day=step.concluidaEm??step.dia;
+      return (!start||day>=start)&&(!end||day<=end)&&
+        (status==="done"?Boolean(step.concluidaEm):!step.concluidaEm&&(status==="pending"?day<=current:day>current));
+    }).sort((a,b)=>(status==="done"?-1:1)*(a.step.concluidaEm??a.step.dia).localeCompare(b.step.concluidaEm??b.step.dia));
+  return cardReviewSection(rows,"Revisões de cards");
+}
+"use strict";
+
+const icons = {
+  layers:"<path d='m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5'/>",
+  history:"<path d='M3 12a9 9 0 1 1 3 6.7M3 5v7h7m2-5v5l3 2'/>",
+  book:"<path d='M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1 0-4h13M8 7h7m-7 4h5'/>",
+  notebook:"<rect x='5' y='3' width='15' height='18' rx='2'/><path d='M3 7h4M3 12h4m-4 5h4m4-8 5 5m0-5-5 5'/>",
+  calendar:"<rect x='3' y='5' width='18' height='16' rx='2'/><path d='M16 3v4M8 3v4M3 10h18m-13 6h2m4 0h2'/>",
+  device:"<rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8m-4-4v4'/>",
+  chevron:"<path d='m9 18 6-6-6-6'/>",
+  plus:"<path d='M12 5v14M5 12h14'/>",
+  check:"<path d='m5 12 5 5L20 7'/>",
+  clock:"<circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/>",
+  search:"<circle cx='10.5' cy='10.5' r='6'/><path d='m15 15 5 5'/>",
+  edit:"<path d='M12 20H4v-4L16 4a2.8 2.8 0 0 1 4 4L8 20m6-14 4 4'/>",
+  trash:"<path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13m-8 4v5m4-5v5'/>",
+  close:"<path d='m6 6 12 12M6 18 18 6'/>",
+  download:"<path d='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'/>"
+};
+const svg = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const icon = name => `<span data-icon="${name}">${svg(name)}</span>`;
+const $ = selector => document.querySelector(selector);
+const safe = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+const accentless = value => value.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+const uid = () => crypto.randomUUID();
+const pad = n => String(n).padStart(2,"0");
+const dayKey = date => `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+const fromDay = day => { const [year,month,date] = day.split("-").map(Number); const local = new Date(2000,0,1,12); local.setFullYear(year,month-1,date); return local; };
+const shift = (day, amount) => { const date=fromDay(day); date.setDate(date.getDate()+amount); return dayKey(date); };
+const today = () => dayKey(new Date());
+const displayDate = day => fromDay(day).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}).replaceAll(".","");
+const palette = [
+  ["#101e36","#c1dfff","#719fe0"], ["#102a1c","#c6f1ce","#71b88a"],
+  ["#321e0f","#ffe0a8","#ce9c55"], ["#271936","#efd8ff","#b595d0"],
+  ["#351922","#ffd6e1","#d08ca7"], ["#10292e","#bff0f4","#6cbdc9"]
+];
+const seed = [
+  {id:"fis",name:"Física",parent:null,color:0},{id:"eletro",name:"Eletrodinâmica",parent:"fis"},{id:"res",name:"Resistores",parent:"eletro"},{id:"cap",name:"Capacitores",parent:"eletro"},
+  {id:"mat",name:"Matemática",parent:null,color:1},{id:"func",name:"Funções",parent:"mat"},
+  {id:"hist",name:"História",parent:null,color:2},{id:"brasil",name:"Brasil República",parent:"hist"},
+  {id:"port",name:"Português",parent:null,color:3},{id:"geo",name:"Geografia",parent:null,color:5},{id:"bio",name:"Biologia",parent:null,color:1},{id:"qui",name:"Química",parent:null,color:4}
+];
+const legacyKey = "revisao-em-dia:v1";
+const importedKey = "revisao-em-dia:imported";
+const stateEndpoint = "/api/study-state";
+const backupFormat = "revisao-em-dia";
+const backupVersion = 1;
+const maxBackupBytes = 513 * 1024;
+const view = $("#view"), modal = $("#modal"), modalContent = $("#modal-content");
+let state = {nodes:[], history:[], agenda:[]};
+let cloud = null, saving = false, toastTimer;
+const subjects = () => state.nodes.filter(node=>node.parent===null);
+const children = id => state.nodes.filter(node=>node.parent===id);
+const find = id => state.nodes.find(node=>node.id===id);
+function lineage(id) {
+  const nodes=[];
+  for (let node=find(id); node; node=find(node.parent)) nodes.unshift(node);
+  return nodes;
+}
+function notify(message) {
+  const toast=$("#toast");
+  toast.hidden=false;
+  toast.textContent=message;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{toast.hidden=true;},4200);
+}
+async function commit(next, message) {
+  if (!cloud || saving) return false;
+  saving=true;
+  try {
+    const response=await fetch(stateEndpoint,{
+      method:"PUT",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({owner:cloud.owner,revision:cloud.revision,data:next})
+    });
+    if (response.status===409) {
+      notify("Os dados ou a conta mudaram. Recarregue a página antes de tentar salvar.");
+      return false;
+    }
+    if (response.status===401) {
+      notify("Sua sessão terminou. Entre novamente para salvar.");
+      return false;
+    }
+    if (response.status===413) {
+      notify("Seu histórico excedeu o limite de armazenamento.");
+      return false;
+    }
+    if (response.status===400) {
+      notify("Os dados são incompatíveis com o app. Nenhuma alteração foi salva.");
+      return false;
+    }
+    if (!response.ok) throw new Error("save failed");
+    cloud.revision=(await response.json()).revision;
+    state=next;
+    if (modal.open) modal.close();
+    updateImportBanner();
+    render();
+    notify(message);
+    return true;
+  } catch {
+    notify("Não foi possível confirmar o salvamento na nuvem. Verifique sua conexão.");
+    return false;
+  } finally { saving=false; }
+}
+function readLegacy() {
+  try {
+    if (localStorage.getItem(importedKey)) return null;
+    const data=JSON.parse(localStorage.getItem(legacyKey));
+    return data&&["nodes","history","agenda"].every(key=>Array.isArray(data[key]))?data:null;
+  } catch { return null; }
+}
+function updateImportBanner() {
+  $("#import-banner").hidden=cloud?.revision!==0||!readLegacy();
+}
+function importLegacy() {
+  if (cloud?.revision!==0) return;
+  const legacy=readLegacy();
+  if (!legacy) return updateImportBanner();
+  dialog("Importar dados locais",'<p class="help">As disciplinas, revisões e datas deste navegador serão copiadas para a conta que está conectada agora.</p>',"Importar para minha conta",async()=>{
+    if (await commit(legacy,"Dados importados para a nuvem.")) {
+      try { localStorage.setItem(importedKey,"1"); } catch {}
+    }
+  });
+}
+function entrance(title,description,action="") {
+  view.innerHTML=`<section class="panel entrance page-title"><div><h1>${title}</h1><p>${description}</p></div>${action}</section>`;
+}
+async function loadCloud() {
+  entrance("Revisão em Dia","Carregando seu histórico…");
+  try {
+    const response=await fetch(stateEndpoint,{cache:"no-store"});
+    if (response.status===401) {
+      const returnTo=encodeURIComponent("/"+location.hash);
+      entrance("Revisão em Dia","Entre para acompanhar suas revisões e acessar seu histórico em outros dispositivos.",`<a class="btn primary" href="/signin-with-chatgpt?return_to=${returnTo}" target="_top">Entrar com ChatGPT</a>`);
+      return;
+    }
+    if (!response.ok) throw new Error("load failed");
+    const snapshot=await response.json();
+    cloud={owner:snapshot.owner,revision:snapshot.revision};
+    if (snapshot.data) state=snapshot.data;
+    $("#sidebar").hidden=false;
+    $("#topbar").hidden=false;
+    $("#app-shell").classList.remove("centered-shell");
+    updateImportBanner();
+    render();
+  } catch {
+    entrance("Histórico indisponível","Não foi possível carregar seus dados na nuvem.",'<a class="btn primary" href="/">Tentar novamente</a>');
+  }
+}
+function button(label, symbol, action, item="", type="secondary") {
+  return `<button type="button" class="btn ${type}" data-action="${action}" data-id="${item}">${symbol?icon(symbol):""}${label}</button>`;
+}
+function quick(label, symbol, action, item) {
+  return `<button type="button" class="icon-btn" aria-label="${label}" title="${label}" data-action="${action}" data-id="${item}">${icon(symbol)}</button>`;
+}
+function subjectTone(subject) {
+  return `data-tone="${palette[subject.color]?subject.color:0}"`;
+}
+function chip(subject) {
+  return `<span class="chip" ${subjectTone(subject)}><span class="dot"></span>${safe(subject.name)}</span>`;
+}
+function content(id) {
+  const trail=lineage(id);
+  const title=trail.at(-1)?.name;
+  return {subject:trail[0],title,path:trail.slice(1,-1).map(node=>node.name).join(" / ")};
+}
+const pageTitle = (title,description,action) => `<div class="page-title"><div><h1>${title}</h1><p>${description}</p></div>${action}</div>`;
+const empty = (title, help) => `<div class="empty"><strong>${title}</strong>${help}</div>`;
+const demo = () => [
+  {node:"res",day:shift(today(),-1),minutes:30,notes:"Associação em série e em paralelo"},
+  {node:"func",day:shift(today(),-2),minutes:25,notes:"Revisão de gráficos"},
+  {node:"brasil",day:shift(today(),-4),minutes:40,notes:"República Velha"}
+].filter(row=>find(row.node));
+let filter = {query:"",subject:""};
+function stat(value, label, symbol, color) {
+  return `<div class="stat"><span class="stat-icon ${color}">${svg(symbol)}</span><div><strong>${value}</strong><span>${label}</span></div></div>`;
+}
+function historyPage() {
+  const minutes=state.history.reduce((total,row)=>total+(row.minutes||0),0);
+  const time=minutes>=60?`${Math.floor(minutes/60)} h ${minutes%60?minutes%60+" min":""}`:`${minutes} min`;
+  return pageTitle("Histórico","Revisões que você já registrou.",button("Registrar revisão","plus","record","","primary"))+`
+    <section class="stats" aria-label="Resumo do estudo">
+      ${stat(state.history.length,"Revisões feitas","check","amber")}
+      ${stat(time,"Tempo de revisão","clock","blue")}
+      ${stat(state.agenda.length,"Revisões na agenda","calendar","lilac")}
+    </section>
+    <section class="panel"><div class="panel-head"><div><h2>Revisões registradas</h2></div><div class="filters"><label class="search">${icon("search")}<input type="search" id="query" aria-label="Buscar no histórico" placeholder="Buscar revisão..." value="${safe(filter.query)}"></label><select aria-label="Filtrar por disciplina" id="filter-subject"><option value="">Todas as disciplinas</option>${subjects().map(node=>`<option value="${node.id}" ${filter.subject===node.id?"selected":""}>${safe(node.name)}</option>`).join("")}</select></div></div>
+    <div id="history-results"></div></section>`;
+}
+const dayBucket = (day,date=today()) => day<date?"late":day===date?"today":day<=shift(date,7)?"week":"later";
+function todayPage() {
+  const rows=state.agenda.map(row=>({row,day:row.day})).concat(openCardReviews().map(item=>({item,day:item.step.dia})));
+  const by=bucket=>rows.filter(entry=>dayBucket(entry.day)===bucket).sort((a,b)=>a.day.localeCompare(b.day));
+  const late=by("late"), now=by("today"), week=by("week").length;
+  const list=(title,entries)=>{
+    const plans=entries.filter(entry=>entry.row).map(entry=>entry.row);
+    const cards=entries.filter(entry=>entry.item).map(entry=>entry.item);
+    return entries.length?`<section class="agenda-group"><header><h2>${title}</h2><span>${entries.length} ${entries.length===1?"revisão":"revisões"}</span></header>${plans.map(agendaCard).join("")}${cardReviewSection(cards,"Cards")}</section>`:"";
+  };
+  return pageTitle("Hoje","O que revisar agora.",button("Registrar revisão","plus","record","","primary"))+`
+    <section class="stats" aria-label="Resumo de hoje">
+      ${stat(late.length,"Atrasadas","clock","amber")}
+      ${stat(now.length,"Para hoje","check","blue")}
+      ${stat(week,"Próximos 7 dias","calendar","lilac")}
+    </section>
+    ${late.length||now.length?list("Atrasadas",late)+list("Para hoje",now):`<section class="panel">${empty("Nada para revisar hoje.","Planeje a próxima revisão.<br>"+button("Planejar revisão","plus","add-plan","","primary"))}</section>`}`;
+}
+function historyResults() {
+  const matches = row => {
+    const trail=lineage(row.node);
+    return (!filter.subject||trail[0]?.id===filter.subject) && accentless(trail.map(node=>node.name).join(" ")+" "+row.notes).includes(accentless(filter.query.trim()));
+  };
+  const example = !state.history.length&&!filter.subject&&!filter.query.trim();
+  const rows=(example?demo():state.history.filter(matches)).slice().sort((a,b)=>b.day.localeCompare(a.day));
+  if (!rows.length) return empty(filter.subject||filter.query.trim()?"Nenhuma revisão encontrada":"Nenhuma revisão registrada",filter.subject||filter.query.trim()?"Experimente mudar a busca ou o filtro.":"Use Registrar revisão para adicionar seu primeiro estudo.");
+  return `<div class="table-wrap"><table aria-label="${example?"Exemplos de revisão":"Revisões registradas"}"><thead><tr><th>Disciplina</th><th>Conteúdo</th><th>Data</th><th>Duração</th>${example?"":"<th><span aria-label='Ações'></span></th>"}</tr></thead><tbody>
+    ${rows.map(row=>{const entry=content(row.node);return `<tr><td>${chip(entry.subject)}</td><td><strong>${safe(entry.title)}</strong>${entry.path?`<small>${safe(entry.path)}</small>`:""}${row.notes?`<small class="notes">${safe(row.notes)}</small>`:""}</td><td class="nowrap">${displayDate(row.day)}</td><td class="nowrap">${row.minutes?row.minutes+" min":"—"}</td>${example?"":`<td><div class="row-actions">${historyReviewLink(row)}${quick("Editar revisão","edit","edit-record",row.id)}${quick("Excluir revisão","trash","delete-record",row.id)}</div></td>`}</tr>`;}).join("")}
+    </tbody></table></div>${example?'<div class="sample-foot">Registros de exemplo. Seu histórico aparece aqui após a primeira revisão.</div>':""}`;
+}
+let selectedSubject = "";
+const openTopics = new Set();
+function nodeActions(node, isSubject=false) {
+  const name=safe(node.name);
+  const add=isSubject?"":quick("Adicionar subtópico em "+name,"plus","add-node",node.id);
+  return `<div class="row-actions">${add}${quick((isSubject?"Editar ":"Renomear ")+name,"edit","edit-node",node.id)}${quick("Excluir "+name,"trash","delete-node",node.id)}</div>`;
+}
+function subtopics(id, path=[]) {
+  return children(id).flatMap(node=>[
+    {node,path}, ...subtopics(node.id,[...path,node.name])
+  ]);
+}
+function topicGroup(node) {
+  const items=subtopics(node.id);
+  const expanded=openTopics.has(node.id);
+  const count=items.length;
+  const rows=items.map(({node:subtopic,path})=>`<li class="content-row subtopic-row"><div><strong>${safe(subtopic.name)}</strong>${path.length?`<small>${safe(path.join(" / "))}</small>`:""}</div>${nodeActions(subtopic)}</li>`).join("");
+  const title=`<span class="topic-label"><strong>${safe(node.name)}</strong><small>${count} ${count===1?"subtópico":"subtópicos"}</small></span>`;
+  const control=count?`<button type="button" class="topic-toggle" data-action="toggle-topic" data-id="${node.id}" aria-expanded="${expanded}" aria-controls="topic-${node.id}">${icon("chevron")}${title}</button>`:`<div class="topic-toggle">${icon("book")}${title}</div>`;
+  return `<li class="topic-group"><div class="content-row topic-row">${control}${nodeActions(node)}</div>${count?`<ul class="subtopic-list" id="topic-${node.id}" ${expanded?"":"hidden"}>${rows}</ul>`:""}</li>`;
+}
+function toggleTopic(control) {
+  const {id}=control.dataset;
+  const expanded=control.getAttribute("aria-expanded")!=="true";
+  if (expanded) openTopics.add(id);
+  else openTopics.delete(id);
+  control.setAttribute("aria-expanded",String(expanded));
+  document.getElementById("topic-"+id).hidden=!expanded;
+}
+function subjectsPage() {
+  const title=pageTitle("Disciplinas","Escolha uma disciplina para ver seus tópicos.",button("Nova disciplina","plus","add-node","","primary"));
+  const roots=subjects();
+  const subject=roots.find(node=>node.id===selectedSubject)??roots[0];
+  if (!subject) return title+empty("Nenhuma disciplina cadastrada","Adicione uma disciplina para começar.");
+  selectedSubject=subject.id;
+  const list=roots.map(node=>{
+    const count=children(node.id).length;
+    return `<button type="button" class="subject-choice" data-action="select-subject" data-id="${node.id}" aria-pressed="${node.id===subject.id}" ${subjectTone(node)}><span class="dot"></span><span class="subject-name">${safe(node.name)}</span><span class="subject-count" aria-label="${count} ${count===1?"tópico":"tópicos"}">${count}</span></button>`;
+  }).join("");
+  const topics=children(subject.id);
+  return title+`<div class="subjects-layout"><div class="subject-picker panel" role="group" aria-label="Selecionar disciplina">${list}</div>
+    <section class="subject-detail panel" aria-labelledby="subject-name">
+      <div class="subject-detail-head" ${subjectTone(subject)}><h2 id="subject-name"><span class="dot"></span>${safe(subject.name)}</h2>${nodeActions(subject,true)}</div>
+      <div class="subject-content"><div class="subject-toolbar"><h3>Tópicos</h3>${button("Adicionar tópico","plus","add-node",subject.id)}</div>
+      ${topics.length?`<ul class="topic-list">${topics.map(topicGroup).join("")}</ul>`:empty("Nenhum tópico cadastrado","Use Adicionar tópico para organizar esta disciplina.")}</div>
+    </section></div>`;
+}
+const agendaTabs = {pending:"Pendentes",scheduled:"Agendadas",done:"Concluídas"};
+const agendaFilter = {status:"scheduled",subject:"",node:"",start:"",end:""};
+
+function cycleSteps(id) {
+  if (!id) return [];
+  return [
+    ...state.agenda.filter(row=>row.cycle===id),
+    ...state.history.filter(row=>row.cycle===id).map(row=>({...row,done:true}))
+  ].sort((a,b)=>a.offset-b.offset);
+}
+function reviewLink(row,label="Ver revisão",cycle=row.cycle) {
+  const path=cycle?"sequencia/"+cycle:"revisao/"+row.id;
+  return `<a class="btn secondary" href="#agenda/${path}">${label}</a>`;
+}
+function historyReviewLink(row) {
+  const ownCycle=cycleSteps(row.id).length?row.id:row.cycle;
+  return ownCycle?reviewLink(row,"Ver sequência",ownCycle):"";
+}
+function reviewBadge(row) {
+  const date=today();
+  const type=row.done?"done":row.day<=date?"late":"scheduled";
+  const label=row.done?"Concluída":row.day<date?"Atrasada":row.day===date?"Hoje":"Agendada";
+  return `<span class="review-status ${type}">${label}</span>`;
+}
+function reviewActions(row) {
+  if (row.done) return quick("Editar revisão","edit","edit-record",row.id)+quick("Excluir revisão","trash","delete-record",row.id);
+  return `${button("Concluir","check","complete",row.id,"primary")}<a class="btn secondary" href="${safe(googleURL(row))}" target="_blank" rel="noopener noreferrer">Google Agenda</a>${quick("Editar planejamento","edit","edit-plan",row.id)}${quick("Excluir planejamento","trash","delete-plan",row.id)}`;
+}
+function agendaCard(row) {
+  const item=content(row.node);
+  const steps=cycleSteps(row.cycle??row.id);
+  const ownCycle=row.cycle&&cycleSteps(row.id).length;
+  const series=steps.length?`<div class="review-offsets" aria-label="Intervalos da sequência">${steps.map(step=>`<span ${step.id===row.id?'class="current" aria-current="step"':""}>${intervalLabel(step.offset)}</span>`).join("")}</div>`:"";
+  return `<article class="agenda-card panel" ${subjectTone(item.subject)}>
+    <div class="review-copy">${chip(item.subject)}<h3>${safe(item.title)}</h3>
+    ${item.path?`<p class="help">${safe(item.path)}</p>`:""}
+    ${row.notes?`<p class="review-notes">${safe(row.notes)}</p>`:""}${series}</div>
+    <div class="review-controls">${reviewBadge(row)}<div class="review-actions">${reviewLink(row,steps.length?"Ver sequência":"Ver revisão",steps.length?(row.cycle??row.id):null)}${ownCycle?reviewLink(row,"Ver sequência iniciada",row.id):""}${row.done?"":button("Concluir","check","complete",row.id,"primary")}</div></div>
+  </article>`;
+}
+function agendaResults() {
+  const {status,subject,node,start,end}=agendaFilter;
+  if (start&&end&&start>end) return empty("Período inválido","A data inicial deve ser anterior ou igual à data final.");
+  const date=today();
+  const sets={
+    pending:()=>state.agenda.filter(row=>row.day<=date),
+    scheduled:()=>state.agenda.filter(row=>row.day>date),
+    done:()=>state.history.map(row=>({...row,done:true}))
+  };
+  const groups=new Map();
+  const cardReviews=cardAgendaResults();
+  const order=status==="done"?-1:1;
+  const rows=sets[status]().filter(row=>{
+    if ((start&&row.day<start)||(end&&row.day>end)) return false;
+    const trail=lineage(row.node);
+    return (!subject||trail[0]?.id===subject)&&(!node||trail.some(item=>item.id===node));
+  }).sort((a,b)=>order*a.day.localeCompare(b.day));
+  for (const row of rows) {
+    if (!groups.has(row.day)) groups.set(row.day,[]);
+    groups.get(row.day).push(row);
+  }
+  if (!groups.size) {
+    if (cardReviews) return cardReviews;
+    const messages={pending:"As revisões de hoje e as atrasadas aparecem aqui.",scheduled:"Use Planejar revisão ou programe intervalos ao registrar uma revisão.",done:"As revisões registradas no histórico aparecem aqui."};
+    return empty("Nenhuma revisão "+{pending:"pendente",scheduled:"agendada",done:"concluída"}[status],subject||node||start||end?"Experimente ajustar os filtros.":messages[status]);
+  }
+  return [...groups].map(([day,items])=>`<section class="agenda-group"><header><h2><time datetime="${day}">${fromDay(day).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</time></h2><span>${items.length} ${items.length===1?"revisão":"revisões"}</span></header>${items.map(agendaCard).join("")}</section>`).join("")+cardReviews;
+}
+function agendaContents() {
+  const nodes=agendaFilter.subject?subtopics(agendaFilter.subject):subjects().flatMap(subject=>
+    subtopics(subject.id,[subject.name])
+  );
+  return '<option value="">Todos os conteúdos</option>'+nodes.map(({node,path})=>
+    `<option value="${node.id}" ${agendaFilter.node===node.id?"selected":""}>${safe([...path,node.name].join(" / "))}</option>`
+  ).join("");
+}
+function agendaPage() {
+  if (!find(agendaFilter.subject)) agendaFilter.subject="";
+  if (!find(agendaFilter.node)) agendaFilter.node="";
+  return pageTitle("Agenda de revisões","Acompanhe suas revisões por data e veja o progresso de cada sequência.",button("Planejar revisão","plus","add-plan","","primary"))+`
+    <section class="panel agenda-filters" aria-label="Filtros da agenda">
+      <div class="agenda-tabs" role="group" aria-label="Situação da revisão">${Object.entries(agendaTabs).map(([id,label])=>
+        `<button class="btn" type="button" data-action="agenda-tab" data-id="${id}" aria-pressed="${agendaFilter.status===id}">${label}</button>`
+      ).join("")}</div>
+      <div class="agenda-fields"><label class="field">Disciplina <select id="agenda-subject"><option value="">Todas as disciplinas</option>${subjects().map(item=>`<option value="${item.id}" ${item.id===agendaFilter.subject?"selected":""}>${safe(item.name)}</option>`).join("")}</select></label>
+      <label class="field">Conteúdo <select id="agenda-node">${agendaContents()}</select></label>
+      <label class="field">De <input id="agenda-start" type="date" value="${agendaFilter.start}"></label>
+      <label class="field">Até <input id="agenda-end" type="date" value="${agendaFilter.end}"></label></div>
+    </section>
+    <div id="agenda-results">${agendaResults()}</div>
+    <section class="panel agenda-export">${state.agenda.length?button("Baixar calendário (.ics)","download","ics"):""}
+      <details class="calendar-help"><summary>Como usar o Google Agenda ou o Calendário Samsung</summary><p class="help">Use o botão Google para abrir um evento e salvá-lo na sua conta. Para importar vários eventos, baixe o arquivo .ics e use a opção Importar e exportar no Google Agenda pelo computador. No Galaxy, ative a sincronização de Agenda na mesma conta Google para exibir os eventos no Calendário Samsung. Mudanças neste site precisam ser feitas também nos eventos que você já exportou.</p><p class="help"><a href="https://support.google.com/calendar/answer/37118?hl=pt-BR" target="_blank" rel="noopener noreferrer">Importar no Google Agenda</a> · <a href="https://www.samsung.com/pt/support/mobile-devices/how-to-sync-your-google-calendar-on-your-samsung-galaxy-device/" target="_blank" rel="noopener noreferrer">Sincronizar no Galaxy</a></p></details></section>`;
+}
+function reviewPage(id,isCycle) {
+  const back='<a class="btn secondary" href="#agenda">Voltar à agenda</a>';
+  const entry=state.history.find(row=>row.id===id);
+  const plan=state.agenda.find(row=>row.id===id);
+  const steps=isCycle?cycleSteps(id):[];
+  const base=isCycle?entry:null;
+  const row=entry??plan??steps[0];
+  if (!row) return pageTitle("Revisão","Esta revisão não está disponível.",back);
+  const item=content(row.node);
+  const list=steps.length?steps:[entry?{...entry,done:true}:plan];
+  const open=list.filter(step=>!step.done).sort((a,b)=>a.day.localeCompare(b.day));
+  const next=open[0];
+  return pageTitle(safe(item.title),safe([item.subject.name,item.path].filter(Boolean).join(" / ")),back)+`
+    <section class="stats" aria-label="Resumo da revisão">
+      ${stat(list.length-open.length,"Concluídas","check","amber")}
+      ${stat(open.length,"Em aberto","calendar","blue")}
+      ${stat(next?fromDay(next.day).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}):"—","Próxima data","clock","lilac")}
+    </section>
+    <section class="panel review-timeline">
+      <div class="panel-head"><div><h2>${steps.length?"Sequência de revisões":"Detalhes da revisão"}</h2>${steps.length&&base?`<p>Revisão inicial em ${displayDate(base.day)}</p>`:""}</div>${chip(item.subject)}</div>
+      <ol>${list.map((step,index)=>{
+        const date=step.plannedDay??step.day;
+        const label=step.offset?`Revisão ${index+1} · ${intervalLabel(step.offset)} após a inicial`:step.done?"Registro de revisão":"Revisão avulsa";
+        const changedContent=step.node!==row.node?lineage(step.node).map(node=>node.name).join(" / "):"";
+        return `<li class="timeline-step">${icon(step.done?"check":"calendar")}<div class="timeline-copy"><h3>${label}</h3><p>${step.done&&!step.plannedDay?"Data da revisão":"Data prevista"} · ${displayDate(date)}</p>
+          ${step.done&&step.plannedDay?`<p>Concluída em ${displayDate(step.day)}</p>`:""}${changedContent?`<p>${safe(changedContent)}</p>`:""}${step.notes?`<p class="review-notes">${safe(step.notes)}</p>`:""}</div><div class="review-controls">${reviewBadge(step)}<div class="review-actions">${reviewActions(step)}</div></div></li>`;
+      }).join("")}</ol>
+    </section>`;
+}
+function render() {
+  if (!cloud) return;
+  let [page,section,id]=location.hash.slice(1).split("/");
+  if (!["hoje","historico","materias","agenda","cards","erros","backup"].includes(page)) page="hoje";
+  document.querySelectorAll("[data-page]").forEach(link=>{
+    if (link.dataset.page===page) link.setAttribute("aria-current","page");
+    else link.removeAttribute("aria-current");
+  });
+  $("#crumb").textContent={hoje:"Hoje",historico:"Histórico",materias:"Disciplinas",agenda:"Agenda",cards:"Cards",erros:"Caderno de erros",backup:"Backup"}[page];
+  view.innerHTML=page==="agenda"&&["revisao","sequencia"].includes(section)?reviewPage(id,section==="sequencia"):{hoje:todayPage,historico:historyPage,materias:subjectsPage,agenda:agendaPage,cards:cardsPage,erros:notebookPage,backup:backupPage}[page](section,id);
+  if (page==="historico") updateHistory();
+}
+function updateHistory() { $("#history-results").innerHTML=historyResults(); }
+function dialog(title,body,submit,save,danger=false) {
+  modalContent.innerHTML=`<form><div class="modal-head"><h2 id="modal-title">${title}</h2>${quick("Fechar","close","cancel","")}</div><div class="modal-body">${body}<p class="error" role="alert" id="form-error" hidden></p></div><div class="modal-foot">${button("Cancelar",null,"cancel")}<button class="btn ${danger?"danger":"primary"}" type="submit">${submit}</button></div></form>`;
+  modalContent.querySelector("form").addEventListener("submit",async event=>{
+    event.preventDefault();
+    if (saving) return;
+    const form=event.currentTarget;
+    const submitButton=event.submitter;
+    if (submitButton) submitButton.disabled=true;
+    const error=$("#form-error");
+    error.hidden=true;
+    try {
+      const problem=await save(new FormData(form),form);
+      if (typeof problem==="string") { error.textContent=problem; error.hidden=false; }
+    } finally { if (submitButton) submitButton.disabled=false; }
+  });
+  if (!modal.open) modal.showModal();
+}
+function addSubjectPrompt() {
+  dialog("Cadastre uma disciplina",`<p class="help">Crie uma disciplina antes de registrar uma revisão ou planejar seu próximo estudo.</p>`,"Nova disciplina",()=>editNode());
+}
+function nodeFields(selected) {
+  const trail=lineage(selected);
+  return `<div class="field-grid"><label class="field">Disciplina<select name="subject" required><option value="">Selecione</option>${subjects().map(node=>`<option value="${node.id}" ${node.id===trail[0]?.id?"selected":""}>${safe(node.name)}</option>`).join("")}</select></label><label class="field">Tópico ou subtópico<select name="node"></select></label></div>`;
+}
+function bindNodes(selected) {
+  const subject=modal.querySelector("[name=subject]");
+  const select=modal.querySelector("[name=node]");
+  const fill=()=>{
+    const options=(id,prefix="")=>children(id).map(node=>{
+      const label=prefix+node.name;
+      return `<option value="${node.id}">${safe(label)}</option>`+options(node.id,label+" / ");
+    }).join("");
+    select.innerHTML='<option value="">Disciplina inteira</option>'+(subject.value?options(subject.value):"");
+    select.disabled=!subject.value;
+  };
+  subject.addEventListener("change",fill);
+  fill();
+  if (selected!==subject.value) select.value=selected||"";
+}
+function editNode(parent=null,existing=null) {
+  const root = existing ? existing.parent===null : parent===null;
+  const type=root?"disciplina":find(existing?.parent??parent)?.parent===null?"tópico":"subtópico";
+  const label=existing?"Editar "+type:"Adicionar "+type;
+  dialog(label,`<label class="field">Nome<input name="name" required maxlength="80" autofocus value="${safe(existing?.name)}"></label>${root?`<label class="field">Cor<select name="color">${["Azul","Verde","Âmbar","Roxo","Rosa","Turquesa"].map((name,i)=>`<option value="${i}" ${i===(existing?.color??subjects().length%palette.length)?"selected":""}>${name}</option>`).join("")}</select></label>`:""}`,"Salvar",async data=>{
+    const name=data.get("name").trim();
+    const container=existing?existing.parent:parent;
+    if (!name) return "Digite um nome.";
+    if (state.nodes.some(node=>node.parent===container&&node.id!==existing?.id&&accentless(node.name)===accentless(name))) return "Já existe um item com esse nome nesse nível.";
+    const node={id:existing?.id??uid(),name,parent:container};
+    if (root) node.color=Number(data.get("color"));
+    const nodes=existing?state.nodes.map(item=>item.id===node.id?node:item):[...state.nodes,node];
+    if (root) selectedSubject=node.id;
+    else {
+      const trail=lineage(container);
+      selectedSubject=trail[0].id;
+      if (trail[1]) openTopics.add(trail[1].id);
+    }
+    if (await commit({...state,nodes},"Organização salva.")&&location.hash!=="#materias") location.hash="materias";
+  });
+}
+const notesField = notes => `<label class="field">Anotações <textarea name="notes" maxlength="1200" placeholder="Ex.: refazer exercícios de associação em paralelo.">${safe(notes)}</textarea></label>`;
+const reviewOffsets = [1,2,3,4,5,6,7,10,14,20,28,30,60,90,120];
+const defaultOffsets = [1,5,10];
+function intervalLabel(days) {
+  return days===1?"1 dia":`${days} dias`;
+}
+function intervalButton(days, checked) {
+  return `<label class="interval-button"><input name="offsets" type="checkbox" value="${days}" ${checked?"checked":""}><span>${icon("check")}${intervalLabel(days)}</span></label>`;
+}
+function scheduleFields(required=false) {
+  return `${required?"":'<label class="toggle"><input type="checkbox" name="schedule"> Programar as próximas revisões</label>'}
+    <fieldset class="plan-fields" id="plan-fields" hidden disabled>
+      <legend>Intervalos após a revisão</legend>
+      <div id="interval-buttons" class="interval-buttons">${reviewOffsets.map(days=>intervalButton(days,defaultOffsets.includes(days))).join("")}</div>
+      <details class="custom-interval"><summary>Adicionar outro intervalo</summary>
+        <div class="custom-controls"><label class="field">Dias após a revisão<input id="custom-offset" type="text" inputmode="numeric" maxlength="3" placeholder="1 a 365" aria-describedby="offset-error"></label><button type="button" class="btn secondary" id="add-offset">Adicionar</button></div>
+        <p class="error" role="alert" id="offset-error" hidden></p>
+      </details>
+      <div class="plan-dates"><strong>Datas previstas</strong><p class="help" id="plan-preview" aria-live="polite"></p></div>
+    </fieldset>`;
+}
+function selectedOffsets(data) {
+  return data.getAll("offsets").map(Number).sort((a,b)=>a-b);
+}
+function bindSchedule(form) {
+  const fields=$("#plan-fields");
+  const buttons=$("#interval-buttons");
+  const custom=$("#custom-offset");
+  const error=$("#offset-error");
+  const update=()=>{
+    fields.hidden=fields.disabled=!(form.elements.schedule?.checked??true);
+    const intervals=selectedOffsets(new FormData(form));
+    const base=form.elements.day.value;
+    $("#plan-preview").textContent=intervals.length&&base
+      ? intervals.map(days=>displayDate(shift(base,days))).join(" · ")
+      : "Selecione os intervalos e informe a data da revisão.";
+  };
+  const addOffset=()=>{
+    const value=custom.value.trim();
+    const days=Number(value);
+    if (!/^\d{1,3}$/.test(value)||days<1||days>365) {
+      error.textContent="Digite um número inteiro de 1 a 365.";
+      error.hidden=false;
+      custom.setAttribute("aria-invalid","true");
+      custom.focus();
+      return;
+    }
+    let option=buttons.querySelector(`[value="${days}"]`);
+    if (!option) {
+      const next=[...buttons.querySelectorAll("input")].find(input=>Number(input.value)>days);
+      if (next) next.closest("label").insertAdjacentHTML("beforebegin",intervalButton(days,true));
+      else buttons.insertAdjacentHTML("beforeend",intervalButton(days,true));
+      option=buttons.querySelector(`[value="${days}"]`);
+    }
+    option.checked=true;
+    custom.value="";
+    error.hidden=true;
+    custom.removeAttribute("aria-invalid");
+    custom.closest("details").open=false;
+    option.focus();
+    update();
+  };
+  form.addEventListener("input",event=>{
+    if (event.target===custom) {
+      error.hidden=true;
+      custom.removeAttribute("aria-invalid");
+    } else update();
+  });
+  $("#add-offset").addEventListener("click",addOffset);
+  custom.addEventListener("keydown",event=>{
+    if (event.key!=="Enter") return;
+    event.preventDefault();
+    addOffset();
+  });
+  update();
+}
+function editRecord(existing=null, planned=null) {
+  if (!subjects().length) return addSubjectPrompt();
+  const initial=existing??planned;
+  dialog(existing?"Editar revisão":planned?"Concluir revisão":"Registrar revisão",`${nodeFields(initial?.node)}
+    <div class="field-grid"><label class="field">Data da revisão<input name="day" type="date" value="${existing?.day??today()}" required max="${today()}"></label><label class="field">Duração em minutos <input name="minutes" type="number" inputmode="numeric" min="1" max="1440" placeholder="Opcional" value="${existing?.minutes??""}"></label></div>${notesField(initial?.notes)}
+    ${existing?"":scheduleFields()}`,existing?"Salvar alterações":planned?"Concluir revisão":"Salvar revisão",data=>{
+      const row={...existing,id:existing?.id??planned?.id??uid(),node:data.get("node")||data.get("subject"),day:data.get("day"),minutes:Number(data.get("minutes"))||null,notes:data.get("notes").trim()};
+      if (row.day>today()) return "Escolha a data em que a revisão foi feita.";
+      if (planned) {
+        row.plannedDay=planned.day;
+        if (planned.cycle) {
+          row.cycle=planned.cycle;
+          row.offset=planned.offset;
+        }
+      }
+      const intervals=selectedOffsets(data);
+      if (data.has("schedule")&&!intervals.length) return "Selecione pelo menos um intervalo ou desative o planejamento.";
+      const agenda=state.agenda.filter(item=>item.id!==planned?.id);
+      for (const offset of intervals) {
+        const day=shift(row.day,offset);
+        const matching=agenda.findIndex(item=>item.node===row.node&&item.day===day);
+        if (matching===-1) agenda.push({id:uid(),node:row.node,day,notes:"",cycle:row.id,offset});
+        else if (!agenda[matching].cycle) agenda[matching]={...agenda[matching],cycle:row.id,offset};
+      }
+      const history=existing?state.history.map(item=>item.id===row.id?row:item):[...state.history,row];
+      return commit({...state,history,agenda},planned?"Revisão concluída e registrada no histórico.":"Revisão salva.");
+    });
+  bindNodes(initial?.node);
+  if (!existing) bindSchedule(modal.querySelector("form"));
+}
+function editPlan(existing=null) {
+  if (!subjects().length) return addSubjectPrompt();
+  dialog(existing?"Editar planejamento":"Planejar revisão",`${nodeFields(existing?.node)}<label class="field">Data prevista<input type="date" name="day" value="${existing?.day??shift(today(),1)}" required></label>${notesField(existing?.notes)}`,"Salvar na agenda",data=>{
+    const row={...existing,id:existing?.id??uid(),node:data.get("node")||data.get("subject"),day:data.get("day"),notes:data.get("notes").trim()};
+    if (state.agenda.some(item=>item.id!==row.id&&item.node===row.node&&item.day===row.day)) return "Já existe uma revisão para este conteúdo nessa data.";
+    const agenda=existing?state.agenda.map(item=>item.id===row.id?row:item):[...state.agenda,row];
+    return commit({...state,agenda},"Agenda atualizada.");
+  });
+  bindNodes(existing?.node);
+}
+function removeRecord(collection,id) {
+  const isPlan=collection==="agenda";
+  const item=state[collection].find(row=>row.id===id);
+  const message=isPlan?"O planejamento será removido da agenda do site.":"Este registro será removido do histórico.";
+  dialog(isPlan?"Excluir planejamento?":"Excluir revisão?",`<p class="help"><strong>${safe(content(item.node).title)}</strong> · ${displayDate(item.day)}. ${message}</p>`,"Excluir",()=>commit({...state,[collection]:state[collection].filter(row=>row.id!==id)},"Registro excluído."),true);
+}
+function removeNode(id) {
+  const node=find(id);
+  const ids=new Set(state.nodes.filter(item=>lineage(item.id).some(ancestor=>ancestor.id===id)).map(item=>item.id));
+  const used=[...state.history,...state.agenda].some(item=>ids.has(item.node));
+  if (used) {
+    dialog("Conteúdo em uso",'<p class="help">Há revisões no histórico ou na agenda ligadas a este conteúdo ou a um de seus subtópicos. Edite esses registros para outro conteúdo antes de excluir.</p>',"Entendi",()=>modal.close());
+    return;
+  }
+  dialog("Excluir conteúdo?",`<p class="help"><strong>${safe(node.name)}</strong> será removido${ids.size>1?" com todos os seus tópicos e subtópicos":""}.</p>`,"Excluir",()=>{
+    if (ids.has(filter.subject)) filter.subject="";
+    return commit({...state,nodes:state.nodes.filter(item=>!ids.has(item.id))},"Conteúdo excluído.");
+  },true);
+}
+function calendarTitle(row) {
+  const label=lineage(row.node).map(node=>node.name).join(" / ");
+  return "Revisão · "+label;
+}
+const compact = date => date.replaceAll("-","");
+function googleURL(row) {
+  const params=new URLSearchParams({action:"TEMPLATE",text:calendarTitle(row),dates:compact(row.day)+"/"+compact(shift(row.day,1)),details:row.notes});
+  return "https://calendar.google.com/calendar/render?"+params;
+}
+function escapeICS(value) {
+  return value.replace(/\\/g,"\\\\").replace(/\r\n|\r|\n/g,"\\n").replace(/[,;]/g,"\\</body>");
+}
+function foldICS(line) {
+  const encoder=new TextEncoder();
+  let result="", size=0;
+  for (const char of line) {
+    const bytes=encoder.encode(char).length;
+    if (size+bytes>75) { result+="\r\n "; size=1; }
+    result+=char;
+    size+=bytes;
+  }
+  return result;
+}
+function downloadFile(name, contents, type) {
+  const url=URL.createObjectURL(new Blob([contents],{type}));
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function ics() {
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,"");
+  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Revisao em Dia//Agenda de estudos//PT","CALSCALE:GREGORIAN"];
+  for (const row of state.agenda) {
+    lines.push("BEGIN:VEVENT","UID:"+row.id+"@revisao-em-dia", "DTSTAMP:"+stamp,
+      "DTSTART;VALUE=DATE:"+compact(row.day),"DTEND;VALUE=DATE:"+compact(shift(row.day,1)),
+      "SUMMARY:"+escapeICS(calendarTitle(row)),"DESCRIPTION:"+escapeICS(row.notes),"END:VEVENT");
+  }
+  lines.push("END:VCALENDAR","");
+  downloadFile("revisoes.ics",lines.map(foldICS).join("\r\n"),"text/calendar;charset=utf-8");
+}
+function backupPage() {
+  return pageTitle("Backup","Guarde uma cópia das suas revisões fora da nuvem.","")+`
+    <section class="panel backup-panel">
+      <h2>Baixar backup</h2>
+      <p class="help">Salve um arquivo JSON com suas disciplinas, tópicos, anotações, histórico, agenda e caderno de erros.</p>
+      ${button("Baixar backup (.json)","download","download-backup","","primary")}
+    </section>
+    <section class="panel backup-panel">
+      <h2>Restaurar backup</h2>
+      <p class="help">Recupere os dados de um arquivo JSON do Revisão em Dia. A restauração substitui os dados atuais desta conta e sincroniza a mudança entre seus aparelhos.</p>
+      ${button("Restaurar backup",null,"restore-backup")}
+    </section>`;
+}
+function downloadBackup() {
+  const backup={format:backupFormat,version:backupVersion,exportedAt:new Date().toISOString(),data:{...state,errors:notebookRows(),cards:questionCards()}};
+  downloadFile(`revisao-em-dia-backup-${today()}.json`,JSON.stringify(backup),"application/json;charset=utf-8");
+}
+function restoreBackup() {
+  dialog("Restaurar backup",`
+    <p class="help">O arquivo substitui os dados da conta que estiverem no backup, inclusive o caderno de erros quando ele estiver incluído. Baixe uma cópia antes de restaurar se quiser guardar o estado atual.</p>
+    ${button("Baixar backup atual","download","download-backup")}
+    <label class="field">Arquivo de backup<input type="file" name="backup" accept=".json,application/json" required></label>
+    <label class="backup-confirm"><input type="checkbox" required> Confirmo que quero substituir os dados atuais desta conta.</label>`,"Restaurar dados",async (form,element)=>{
+    const file=form.get("backup");
+    if (!file?.size || file.size>maxBackupBytes) return "Selecione um arquivo de backup que caiba no limite de armazenamento do app.";
+    let backup;
+    try { backup=JSON.parse(await file.text()); }
+    catch { return "O arquivo não contém um JSON válido."; }
+    if (backup?.format!==backupFormat || backup.version!==backupVersion ||
+        !["nodes","history","agenda"].every(key=>Array.isArray(backup.data?.[key]))) {
+      return "Selecione um backup criado pelo Revisão em Dia.";
+    }
+    if (!modal.open || !modalContent.contains(element)) return;
+    const restored = {errors:notebookRows(),cards:questionCards(),...backup.data};
+    if (!(await commit(restored,"Backup restaurado e salvo na nuvem."))) {
+      return "A restauração não foi confirmada. Confira o arquivo e recarregue a página antes de tentar de novo.";
+    }
+  },true);
+}
+document.addEventListener("click",event=>{
+  const button=event.target.closest("button[data-action]");
+  if (!button) return;
+  const {action,id}=button.dataset;
+  const actions={
+    cancel:()=>{if (!saving) modal.close();},record:()=>editRecord(),
+    "import-legacy":importLegacy,
+    "download-backup":downloadBackup,
+    "restore-backup":restoreBackup,
+    "import-cards":importCards,
+    "edit-card":()=>editCard(id),
+    "approve-card":()=>approveCard(id),
+    "complete-card-review":()=>completeCardReview(id),
+    "notebook-minus":()=>stepNotebookCounter(button,-1),
+    "notebook-plus":()=>stepNotebookCounter(button,1),
+    "notebook-sort":()=>sortNotebookRows(id),
+    "agenda-tab":()=>{
+      agendaFilter.status=id;
+      view.querySelectorAll("[data-action=agenda-tab]").forEach(tab=>tab.setAttribute("aria-pressed",String(tab===button)));
+      $("#agenda-results").innerHTML=agendaResults();
+    },
+    "select-subject":()=>{
+      if (selectedSubject===id) return;
+      selectedSubject=id;
+      render();
+      view.querySelector('[data-action="select-subject"][aria-pressed="true"]').focus();
+    },
+    "toggle-topic":()=>toggleTopic(button),
+    "edit-record":()=>editRecord(state.history.find(row=>row.id===id)),
+    "delete-record":()=>removeRecord("history",id),
+    "add-node":()=>editNode(id||null),"edit-node":()=>editNode(null,find(id)),"delete-node":()=>removeNode(id),
+    "add-plan":()=>editPlan(),"edit-plan":()=>editPlan(state.agenda.find(row=>row.id===id)),
+    "delete-plan":()=>removeRecord("agenda",id), complete:()=>editRecord(null,state.agenda.find(row=>row.id===id)),ics
+  };
+  actions[action]?.();
+});
+view.addEventListener("input",event=>{
+  if (event.target.id==="query") { filter.query=event.target.value; updateHistory(); }
+  if (event.target.dataset.notebookFilter==="query") updateNotebookFilter(event.target);
+  if (event.target.name==="occurrences" && event.target.form?.id==="notebook-form") updateNotebookStepper(event.target);
+});
+view.addEventListener("change",event=>{
+  if (event.target.matches("select[data-notebook-filter]")) updateNotebookFilter(event.target);
+  if (event.target.id==="filter-subject") { filter.subject=event.target.value; updateHistory(); }
+  const field={"agenda-subject":"subject","agenda-node":"node","agenda-start":"start","agenda-end":"end"}[event.target.id];
+  if (!field) return;
+  agendaFilter[field]=event.target.value;
+  if (field==="subject") {
+    agendaFilter.node="";
+    $("#agenda-node").innerHTML=agendaContents();
+  }
+  $("#agenda-results").innerHTML=agendaResults();
+});
+view.addEventListener("submit",saveNotebookError);
+window.addEventListener("hashchange",()=>{ render(); window.scrollTo(0,0); });
+modal.addEventListener("cancel",event=>{if (saving) event.preventDefault();});
+document.querySelectorAll("[data-icon]").forEach(span=>{span.innerHTML=svg(span.dataset.icon);});
+const date=$("#top-date");
+date.dateTime=today();
+date.innerHTML=icon("calendar")+new Date().toLocaleDateString("pt-BR",{day:"numeric",month:"long",year:"numeric"});
+$("#app-shell").classList.add("centered-shell");
+loadCloud();
+</script></body>
+</html>
